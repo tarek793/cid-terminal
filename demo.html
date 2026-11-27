@@ -37,7 +37,7 @@ var S=load();function save(){localStorage.setItem(K,JSON.stringify(S))}save();
 /* modes: fresh (first try, full path) | cool (cooldown) | trials (5 trials after cooldown) | black | codetrial | perm | permtrial */
 var MSGS={gmail:[{f:'Sara Ali',s:'Invoice for November',b:'Hi, attached is the invoice. Please confirm by Sunday.'},{f:'GitHub',s:'New sign-in to your account',b:'We noticed a sign-in from a new device.'}],
 outlook:[{f:'Prof. Mahmoud',s:'Project deadline',b:'The project is due Thursday 11:59 PM.'},{f:'Uni Registrar',s:'Registration opens',b:'Your registration window opens on Dec 3.'}],
-whatsapp:[{f:'Maher',s:'WhatsApp',b:'Bro, did you see the new page?'},{f:'Mom',s:'WhatsApp',b:'Call me when you are free.'}]};
+whatsapp:[{f:'Omar Khaled',s:'WhatsApp',b:'Bro, did you see the new page?'},{f:'Mama',s:'WhatsApp',b:'Call me when you are free.'},{f:'Youssef Adel',s:'WhatsApp',b:'Match tonight at 9, are you in?'},{f:'Nour Samir',s:'WhatsApp',b:'Send me the notes from today please.'},{f:'Study Group',s:'WhatsApp',b:'Exam moved to Sunday, check the schedule.'},{f:'Ahmed Fathy',s:'WhatsApp',b:'Thanks for the help yesterday!'}]};
 var TAB='whatsapp',LEVEL='view',M=null;
 function show(html){$('v').innerHTML=html}
 function login(msg){var left=S.mode==='trials'?(5-S.trials):null;
