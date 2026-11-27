@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CID // Owner</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;background:#03070a}
+body{font-family:ui-monospace,Menlo,Consolas,monospace;color:#8fe3c8;display:flex;justify-content:center;padding:20px 14px;min-height:100vh}
+.box{width:100%;max-width:460px;background:#070b0e;border:1px solid #1f4f42;border-radius:12px;padding:28px 20px;text-align:center}
+h1{font-size:22px;letter-spacing:.25em;color:#d9fff1;margin:0 0 4px}p.s{font-size:11px;letter-spacing:.2em;opacity:.7;margin:0 0 22px}
+input{width:100%;min-height:52px;background:#03070a;border:1px solid #1f4f42;border-radius:4px;color:#d9fff1;font:inherit;font-size:20px;text-align:center;letter-spacing:.2em;margin:8px 0;padding:0 10px}
+button{width:100%;min-height:52px;background:#123a30;color:#d9fff1;border:1px solid #2c8a72;border-radius:4px;font:inherit;letter-spacing:.2em;cursor:pointer}
+.out{margin-top:18px;border:1px solid #2c8a72;border-radius:4px;padding:16px;background:#0a1115}
+.out small{font-size:10px;letter-spacing:.2em;opacity:.7;display:block}.out b{display:block;font-size:34px;letter-spacing:.2em;color:#d9fff1;margin:6px 0;user-select:all}
+.err{color:#ff6b73;font-size:13px;min-height:18px}.hidden{display:none}
+.warn{margin-top:14px;border:1px solid #8a2c3a;border-radius:4px;padding:14px;background:#160a0d;color:#ffb3b9;font-size:13px;line-height:1.6}.warn .ar{direction:rtl;margin-top:6px}.warn .row{display:flex;gap:8px;margin-top:12px}.warn button{min-height:44px;letter-spacing:.1em}.warn button.no{background:#123a30;border-color:#2c8a72}#gen{background:#3a1218;border-color:#8a2c3a}
+</style></head><body><div class="box">
+<h1>CID OWNER</h1><p class="s">PERMANENT BLACKLIST UNBLOCK</p>
+<div id="login"><input id="pw" type="password" placeholder="OWNER PASSWORD" autocomplete="off"><button id="lg">ENTER</button><div class="err" id="e1"></div></div>
+<div id="main" class="hidden"><input id="did" type="text" placeholder="DEVICE ID" autocomplete="off" autocapitalize="characters" spellcheck="false"><button id="gen">UNBLOCK PERMANENT</button><div class="err" id="e2"></div>
+<div class="warn hidden" id="w1"><b>WARNING 1 / 2</b><div>This device is PERMANENTLY blacklisted. Unblocking it is a serious action. Do you really want to unlock it?</div><div class="ar" lang="ar">الجهاز ده عليه بلاك ليست دائم. متأكد إنك عايز تفكه؟</div><div class="row"><button id="w1y">YES, CONTINUE</button><button class="no" id="w1n">NO, CANCEL</button></div></div>
+<div class="warn hidden" id="w2"><b>WARNING 2 / 2 (FINAL)</b><div>Last chance. Are you SURE you want to generate the permanent unlock code for this device?</div><div class="ar" lang="ar">تحذير أخير. متأكد 100% إنك عايز تطلع كود الفك الدائم؟</div><div class="row"><button id="w2y">YES, GENERATE</button><button class="no" id="w2n">NO, CANCEL</button></div></div>
+<div class="out hidden" id="out"><small>PERMANENT UNLOCK CODE (send to the person)</small><b id="code"></b><small>Works once for this device ID only.</small></div></div>
+</div>
+<script>
+(function(){
+var SALT='nile-glass-7731',PH=5782642013369791;
+function h(str){var a=0xdeadbeef,b=0x41c6ce57;for(var i=0;i<str.length;i++){var c=str.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);return 4294967296*(2097151&b)+(a>>>0)}
+var $=function(i){return document.getElementById(i)};
+function login(){if(h('adm:'+$('pw').value)===PH){$('login').classList.add('hidden');$('main').classList.remove('hidden')}else{$('e1').textContent='WRONG PASSWORD';$('pw').value=''}}
+$('lg').onclick=login;$('pw').onkeydown=function(e){if(e.key==='Enter')login()};
+var pidv='';function hide(){['w1','w2','out'].forEach(function(i){$(i).classList.add('hidden')})}
+function gen(){var id=$('did').value.trim().toUpperCase().replace(/[^A-Z0-9]/g,'');hide();if(id.length!==8){$('e2').textContent='Device ID must be 8 characters (like ABCD-2345).';return}$('e2').textContent='';pidv=id.slice(0,4)+'-'+id.slice(4);$('w1').classList.remove('hidden')}
+$('gen').onclick=gen;$('did').onkeydown=function(e){if(e.key==='Enter')gen()};
+$('w1n').onclick=$('w2n').onclick=hide;
+$('w1y').onclick=function(){$('w1').classList.add('hidden');$('w2').classList.remove('hidden')};
+$('w2y').onclick=function(){$('w2').classList.add('hidden');$('code').textContent=('00000000'+(h(SALT+'PERM'+pidv)%100000000)).slice(-8);$('out').classList.remove('hidden')};
+})();
+</script></body></html>
