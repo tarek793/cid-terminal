@@ -66,7 +66,7 @@ button.ghost{background:transparent;min-height:44px}
 .time li{display:grid;grid-template-columns:56px 1fr;gap:10px;padding:10px 0 10px 14px;font-size:13px;line-height:21px}
 .time b{color:#f5c26b}
 .wa{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 18px;border:1px solid #25d366;border-radius:4px;color:#25d366;text-decoration:none;letter-spacing:.15em;font-size:13px;background:rgba(37,211,102,.08)}
-.hidden{display:none!important}
+.devid{margin:14px auto 6px;max-width:360px;border:1px dashed #6b2a2e;border-radius:4px;padding:10px;background:#0a0709}.devid small{display:block;font-size:10px;letter-spacing:.2em;opacity:.7}.devid b{display:block;font-size:26px;letter-spacing:.25em;color:#ffd5d7;margin-top:4px;user-select:all}.unl{max-width:360px;margin:10px auto 0}.unl input{margin-bottom:8px}.hidden{display:none!important}
 @media(min-width:700px){.screen{padding:44px 48px 28px}.title{font-size:84px}.title.sm{font-size:30px}}
 </style>
 </head>
@@ -103,6 +103,9 @@ button.ghost{background:transparent;min-height:44px}
   <h1 class="title" style="font-size:40px">BLOCKED</h1>
   <p class="sub">THIS DEVICE HAS BEEN BLACKLISTED</p>
   <div class="lock"><h2>ACCESS REVOKED</h2><p>Too many wrong codes. This terminal will not open again from this device.</p><p>If this is a mistake, contact the owner on WhatsApp.</p><p class="ar" dir="rtl" lang="ar">تم حظر الدخول. لو ده غلط تواصل معايا على واتساب.</p></div>
+  <div class="devid"><small>DEVICE ID / رقم الجهاز</small><b id="devid">--------</b></div>
+  <p class="lock" style="max-width:360px;margin:8px auto;font-size:13px;border-color:#6b2a2e">Send this Device ID to the owner on WhatsApp. If he approves, he will send you an unlock code.<br><span class="ar" dir="rtl" lang="ar">ابعت رقم الجهاز لصاحب الموقع على واتساب. لو وافق هيبعتلك كود فك.</span></p>
+  <div class="unl"><input id="ucode" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="UNLOCK CODE"><button type="button" id="ugo" disabled>UNLOCK</button><div class="err" id="uerr" role="alert"></div></div>
   <p style="margin:22px 0 6px"><a class="wa" href="https://wa.me/201098501884" target="_blank" rel="noopener" aria-label="Contact on WhatsApp"><svg viewBox="0 0 32 32" width="30" height="30" fill="currentColor"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.8 2 6.8L3 29l6.6-2c1.9 1 4 1.6 6.4 1.6 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.2c-2.200 0-4.2-.6-5.9-1.700l-.4-.2-3.900 1.200 1.200-3.800-.3-.4A10.2 10.2 0 0 1 5.700 15.800C5.700 10.2 10.300 5.700 16 5.700s10.300 4.500 10.300 10.100S21.700 26.2 16 26.2zm5.600-7.600c-.3-.2-1.800-.9-2.100-1-.3-.1-.5-.2-.7.200-.2.300-.8 1-1 1.200-.2.200-.4.2-.7.100-.3-.2-1.300-.5-2.500-1.500-.9-.8-1.500-1.800-1.700-2.100-.2-.3 0-.5.100-.6l.5-.6c.1-.2.200-.3.300-.5.100-.2.100-.4 0-.5l-1-2.300c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.100-.8.400-.3.300-1.100 1.100-1.100 2.600s1.100 3 1.300 3.200c.2.200 2.200 3.300 5.300 4.600.7.300 1.300.5 1.800.7.700.2 1.400.2 2 .1.600-.1 1.800-.7 2.100-1.500.3-.7.300-1.300.2-1.500-.1-.1-.3-.2-.6-.4z"/></svg><span>CONTACT ON WHATSAPP</span></a></p>
 </section>
 
@@ -198,7 +201,17 @@ button.ghost{background:transparent;min-height:44px}
     Array.prototype.forEach.call($('tabs').children,function(b){b.onclick=function(){showTab(b.dataset.t)}});
     Array.prototype.forEach.call($('panel').querySelectorAll('[data-c]'),function(b){b.onclick=function(){open=open===b.dataset.c?null:b.dataset.c;showTab(t)}});
   }
-  load();render();
+
+  var SALT='nile-glass-7731',DKEY='cid-device-v2';
+  function h(str){var a=0xdeadbeef,b=0x41c6ce57;for(var i=0;i<str.length;i++){var c=str.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);return 4294967296*(2097151&b)+(a>>>0)}
+  function codeFor(id){return ('00000000'+(h(SALT+id)%100000000)).slice(-8)}
+  function devId(){var d;try{d=localStorage.getItem(DKEY)}catch(e){}if(!d){var A='ABCDEFGHJKMNPQRSTUVWXYZ23456789';d='';var r=new Uint8Array(8);(window.crypto||{getRandomValues:function(x){for(var i=0;i<x.length;i++)x[i]=Math.random()*256}}).getRandomValues(r);for(var i=0;i<8;i++)d+=A[r[i]%A.length];d=d.slice(0,4)+'-'+d.slice(4);try{localStorage.setItem(DKEY,d)}catch(e){}}return d}
+  function showId(){$('devid').textContent=devId()}
+  $('ucode').addEventListener('input',function(){$('ugo').disabled=!this.value.trim()});
+  function unlock(){var v=$('ucode').value.replace(/\D/g,'');if(v===codeFor(devId())){try{localStorage.removeItem(DKEY)}catch(e){}state=fresh();save();location.reload()}else{$('uerr').textContent='INVALID UNLOCK CODE.';$('ucode').value='';$('ugo').disabled=true}}
+  $('ugo').addEventListener('click',unlock);
+  $('ucode').addEventListener('keydown',function(e){if(e.key==='Enter')unlock()});
+  load();showId();render();
 })();
 </script>
 </body>
