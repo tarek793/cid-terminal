@@ -17,7 +17,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Ar
 .track{height:240vh;position:relative}
 .stick{position:sticky;top:0;height:100vh;display:flex;align-items:center;justify-content:center;perspective:1600px;overflow:hidden}
 .phone{--w:min(86vw,calc(86vh/2.07),340px);width:var(--w);height:calc(var(--w)*2.07);position:relative;transform-style:preserve-3d;will-change:transform}
-.face{position:absolute;inset:0;border-radius:calc(var(--w)*.15);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.face{position:absolute;inset:0;border-radius:calc(var(--w)*.15);}
 .front{padding:calc(var(--w)*.032);background:linear-gradient(145deg,#8e8cb0,#3b3a55 18%,#1a1930 50%,#43425f 82%,#8e8cb0);box-shadow:0 50px 100px #000c,0 0 90px #6d5cff2e,inset 0 0 0 1px #ffffff2a}
 .front:before,.front:after{content:"";position:absolute;width:4px;border-radius:2px;background:linear-gradient(#6b6a8a,#2b2a45)}
 .front:before{left:-4px;top:17%;height:7%;box-shadow:0 calc(var(--w)*.22) 0 #4a496a,0 calc(var(--w)*.36) 0 #4a496a}
@@ -90,14 +90,72 @@ button.ghost{background:#1a1838;box-shadow:none;min-height:38px;font-size:11px;c
 .unl{margin:10px 0 0}.unl input{margin-bottom:8px}.hidden{display:none!important}
 .screen.locked .title{background:linear-gradient(90deg,#fff,#ffb3bf,#ff7a88);-webkit-background-clip:text;background-clip:text}
 .screen.locked .seal{color:#ff7a88}
-.zoomed .scroller{padding-left:30px;padding-right:30px}.zoomed .scroller{padding-top:22px}</style>
+.zoomed .scroller{padding-left:30px;padding-right:30px}.zoomed .scroller{padding-top:22px}
+body{background:#05040b}
+.bg{background:#05040b}
+.bg:before,.bg:after{content:"";position:absolute;width:70vmax;height:70vmax;border-radius:50%;filter:blur(90px);opacity:.55;animation:drift 18s ease-in-out infinite alternate}
+.bg:before{left:-25vmax;top:-25vmax;background:radial-gradient(circle,#6d4cff,transparent 65%)}
+.bg:after{right:-25vmax;bottom:-25vmax;background:radial-gradient(circle,#06b6d4,transparent 65%);animation-delay:-9s}
+@keyframes drift{to{transform:translate(12vmax,8vmax) scale(1.15)}}
+.grid{position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(#ffffff09 1px,transparent 1px),linear-gradient(90deg,#ffffff09 1px,transparent 1px);background-size:46px 46px;-webkit-mask-image:radial-gradient(70% 60% at 50% 40%,#000,transparent);mask-image:radial-gradient(70% 60% at 50% 40%,#000,transparent)}
+.stars{position:fixed;inset:0;pointer-events:none}.stars i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;opacity:.5;animation:tw 3s ease-in-out infinite}
+@keyframes tw{50%{opacity:.05}}
+.nav{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:#05040b88;border-bottom:1px solid #ffffff12}
+.nav b{letter-spacing:.35em;font-size:14px}.nav span{font-size:11px;letter-spacing:.18em;padding:7px 12px;border:1px solid #ffffff30;border-radius:20px;background:#ffffff0a}
+.hero{z-index:2}.hero .logo{display:none}
+.pill{font-size:11px;letter-spacing:.2em;padding:7px 14px;border-radius:20px;border:1px solid #8b7cff66;background:#6d5cff1f;color:#c9c2ff;margin-bottom:22px}
+.hero h1{font-size:clamp(44px,13vw,84px);text-shadow:0 0 60px #6d5cff55}
+.cta{margin-top:30px;padding:14px 30px;border-radius:30px;border:0;font-weight:700;letter-spacing:.12em;font-size:13px;color:#fff;background:linear-gradient(90deg,#7c5cff,#06b6d4);box-shadow:0 10px 40px #6d5cff66;cursor:pointer}
+.stats{display:flex;gap:28px;margin-top:34px}.stats div{font-size:11px;letter-spacing:.14em;opacity:.7}.stats b{display:block;font-size:22px;letter-spacing:0;opacity:1;color:#fff;margin-bottom:2px}
+
+.hs{position:absolute;inset:0;z-index:5;background:radial-gradient(80% 50% at 30% 20%,#6d4cffcc,transparent),radial-gradient(70% 50% at 80% 90%,#06b6d4aa,transparent),#0c0a24;padding:16% 7% 0;will-change:transform}
+.hsclock{text-align:center;margin-bottom:12%}.hsclock b{display:block;font-size:calc(var(--w)*.2);font-weight:300;letter-spacing:-.02em}.hsclock span{font-size:12px;opacity:.75}
+.apps{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(var(--w)*.07)}.apps i,.dock i{display:block;aspect-ratio:1;border-radius:24%;box-shadow:0 6px 14px #0006,inset 0 1px 0 #ffffff55}
+.dock{position:absolute;left:5%;right:5%;bottom:5%;display:grid;grid-template-columns:repeat(4,1fr);gap:calc(var(--w)*.05);padding:calc(var(--w)*.04);border-radius:28px;background:#ffffff26;backdrop-filter:blur(12px)}
+.cidapp{background:linear-gradient(145deg,#312e81,#0e7490)!important;display:flex!important;align-items:center;justify-content:center;outline:2px solid #fff6;animation:pl 1.6s infinite}.cidapp u{text-decoration:none;font-size:11px;font-weight:800;letter-spacing:.12em}
+@keyframes pl{50%{transform:scale(1.08)}}
+.hint{position:absolute;left:0;right:0;bottom:17%;text-align:center;font-size:11px;letter-spacing:.2em;opacity:.7}
+.phone{transition:none}
+body.appmode{overflow:hidden}
+body.appmode .nav{display:none}
+body.appmode .stick{perspective:none!important;overflow:visible!important}
+body.appmode .phone{will-change:auto!important;transform-style:flat!important;opacity:1!important;transform:none!important;filter:none!important;width:auto!important;height:auto!important}
+body.appmode .phone .front{position:fixed!important;inset:0;width:100vw;height:100vh;height:100dvh;border-radius:0!important;padding:0!important;z-index:100;box-shadow:none}
+body.appmode .display{border-radius:0!important}
+body.appmode .front:before,body.appmode .front:after,body.appmode .island{display:none}
+.feat{position:relative;z-index:2;padding:80px 22px 60px;max-width:900px;margin:0 auto}
+.feat h2{font-size:clamp(28px,7vw,44px);text-align:center;margin:0 0 8px;letter-spacing:-.02em}.feat .sub{text-align:center;opacity:.6;margin:0 0 34px}
+.cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{padding:22px;border-radius:20px;border:1px solid #ffffff1c;background:linear-gradient(145deg,#ffffff10,#ffffff05);backdrop-filter:blur(10px)}.card h3{margin:0 0 8px;font-size:17px}.card p{margin:0;font-size:14px;line-height:1.6;opacity:.7}.card .ic{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#7c5cff,#06b6d4);margin-bottom:14px}
+footer.f{position:relative;z-index:2;text-align:center;padding:30px;font-size:12px;opacity:.5;letter-spacing:.15em}
+
+.ap{cursor:pointer;display:flex!important;align-items:center;justify-content:center;position:relative}
+.apps{row-gap:calc(var(--w)*.05)}
+.cal{text-align:center;color:#111;line-height:1}.cal small{display:block;font-size:9px;color:#e11d48;font-weight:700}.cal b{font-size:calc(var(--w)*.075);font-weight:400}
+.hs{padding-top:15%}.hsclock b{font-size:calc(var(--w)*.2)}
+.hs .apps .ap::after{content:attr(data-n);position:absolute;top:104%;font-size:calc(var(--w)*.032);color:#fff;font-weight:500;white-space:nowrap}
+.cidapp{background:linear-gradient(145deg,#312e81,#0e7490)!important}
+.front:before,.front:after{display:none!important}
+.sbtn{position:absolute;z-index:40;background:linear-gradient(#7a789a,#2b2a45);border-radius:2px;cursor:pointer;border:0;padding:0;width:6px}
+.sbtn:active{transform:scaleX(.5)}
+.sb-mute{left:-5px;top:14%;height:3.5%}.sb-up{left:-5px;top:20%;height:6.5%}.sb-dn{left:-5px;top:28.5%;height:6.5%}.sb-lock{right:-5px;top:24%;height:11%}
+body.appmode .sbtn{display:none}
+.off{position:absolute;inset:0;z-index:60;background:#000;opacity:0;pointer-events:none;transition:opacity .25s}.phone.sleep .off{opacity:1;pointer-events:auto}
+.vol{position:absolute;z-index:55;top:7%;left:50%;transform:translate(-50%,-30px);opacity:0;transition:.25s;background:#000c;backdrop-filter:blur(10px);border-radius:20px;padding:9px 16px;font-size:12px;display:flex;gap:8px;align-items:center;white-space:nowrap}.vol.on{opacity:1;transform:translate(-50%,0)}.vol .bar{width:90px;height:5px;border-radius:3px;background:#ffffff33;overflow:hidden}.vol .bar i{display:block;height:100%;background:#fff;border-radius:3px}
+.toast{position:absolute;z-index:55;left:8%;right:8%;top:38%;text-align:center;background:#1c1b2eee;backdrop-filter:blur(12px);border:1px solid #ffffff22;border-radius:18px;padding:16px 14px;font-size:13px;line-height:1.5;opacity:0;pointer-events:none;transform:scale(.92);transition:.2s}.toast.on{opacity:1;transform:scale(1)}.toast b{display:block;font-size:14px;margin-bottom:4px}
+.steps{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));counter-reset:s}.step{padding:22px;border-radius:20px;border:1px solid #ffffff1c;background:#ffffff08;position:relative}.step:before{counter-increment:s;content:counter(s);display:flex;width:34px;height:34px;border-radius:50%;align-items:center;justify-content:center;background:linear-gradient(135deg,#7c5cff,#06b6d4);font-weight:800;margin-bottom:12px}.step h3{margin:0 0 6px;font-size:16px}.step p{margin:0;font-size:14px;line-height:1.6;opacity:.7}
+.big{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:10px}.big div{padding:24px 10px;text-align:center;border-radius:20px;border:1px solid #ffffff1c;background:linear-gradient(145deg,#6d5cff22,#06b6d411)}.big b{display:block;font-size:34px;background:linear-gradient(90deg,#c4b5fd,#67e8f9);-webkit-background-clip:text;background-clip:text;color:transparent}.big span{font-size:11px;letter-spacing:.15em;opacity:.7}
+.tick{overflow:hidden;white-space:nowrap;border-block:1px solid #ffffff14;padding:12px 0;margin:40px 0;font-size:12px;letter-spacing:.25em;opacity:.6}.tick div{display:inline-block;animation:mq 22s linear infinite}@keyframes mq{to{transform:translateX(-50%)}}
+details{border:1px solid #ffffff1c;border-radius:16px;padding:16px 18px;margin-bottom:10px;background:#ffffff08}summary{cursor:pointer;font-weight:600}details p{opacity:.7;line-height:1.6;margin:10px 0 0;font-size:14px}
+.sec{position:relative;z-index:2;padding:30px 22px;max-width:900px;margin:0 auto}.sec h2{font-size:clamp(26px,6vw,40px);text-align:center;margin:0 0 24px;letter-spacing:-.02em}
+</style>
 </head>
 <body>
-<div class="bg"></div>
-<section class="hero"><div class="logo">CID</div><h1>Restricted<br>access.</h1><p>Scroll down to open the terminal.</p><div class="dn">SCROLL ↓</div></section>
+<div class="bg"></div><div class="grid"></div><div class="stars" id="stars"></div>
+<div class="nav"><b>CID</b><span>SECURE TERMINAL</span></div>
+<section class="hero"><div class="pill">AUTHORISED PERSONNEL ONLY</div><h1>Restricted<br>access.</h1><p>Your clearance decides what you see. Scroll to open the terminal.</p><button class="cta" onclick="document.getElementById('track').scrollIntoView({behavior:'smooth'})">OPEN TERMINAL</button><div class="stats"><div><b>AES-256</b>ENCRYPTED</div><div><b>24/7</b>MONITORED</div><div><b>3</b>ATTEMPTS</div></div><div class="dn">SCROLL ↓</div></section>
 <section class="track" id="track"><div class="stick"><div class="phone" id="phone">
-<div class="face back"><div class="cam"><i></i><i></i><s></s></div></div>
-<div class="face front"><div class="display"><div class="glass"></div><div class="island"></div>
+<div class="face front"><i class="sbtn sb-mute" id="bm"></i><i class="sbtn sb-up" id="bu"></i><i class="sbtn sb-dn" id="bd"></i><i class="sbtn sb-lock" id="bl"></i><div class="display"><div class="off" id="off"></div><div class="vol" id="vol">🔊<span class="bar"><i id="vb" style="width:60%"></i></span></div><div class="toast" id="toast"></div><div class="glass"></div><div class="hs" id="hs"><div class="hsclock"><b id="hsc">9:41</b><span>Saturday, 28 November</span></div><div class="apps"><i class="ap " data-n="Phone" style="background:linear-gradient(160deg,#4ade80,#15803d)"><svg viewBox="0 0 24 24" width="58%" height="58%" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" fill="#fff" stroke="none"/></svg></i><i class="ap " data-n="Messages" style="background:linear-gradient(160deg,#6ee77a,#16a34a)"><svg viewBox="0 0 24 24" width="58%" height="58%" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z" fill="#fff" stroke="none"/></svg></i><i class="ap " data-n="Safari" style="background:linear-gradient(160deg,#60a5fa,#1d4ed8)"><svg viewBox="0 0 24 24" width="58%" height="58%" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z" fill="#fff"/></svg></i><i class="ap " data-n="Camera" style="background:linear-gradient(160deg,#9ca3af,#374151)"><svg viewBox="0 0 24 24" width="58%" height="58%" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="12" rx="3" fill="#fff" stroke="none"/><circle cx="12" cy="13" r="3.5" stroke="#374151"/><path d="M8 7l1.5-2h5L16 7" /></svg></i><i class="ap " data-n="Photos" style="background:linear-gradient(160deg,#fde68a,#f472b6)"><svg viewBox="0 0 24 24" width="58%" height="58%" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.2" fill="#fff" stroke="none"/><circle cx="8" cy="13" r="3.2" fill="#ffffffcc" stroke="none"/><circle cx="16" cy="13" r="3.2" fill="#ffffffaa" stroke="none"/><circle cx="12" cy="16" r="3.2" fill="#ffffff88" stroke="none"/></svg></i><i class="ap " data-n="Maps" style="background:linear-gradient(160deg,#86efac,#0ea5e9)"><svg viewBox="0 0 24 24" width="58%" height="58%" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6-6-6-11a6 6 0 0 1 12 0c0 5-6 11-6 11z" fill="#fff" stroke="none"/><circle cx="12" cy="10" r="2.2" stroke="#0ea5e9"/></svg></i><i class="ap " data-n="Weather" style="background:linear-gradient(160deg,#60a5fa,#2563eb)"><svg viewBox="0 0 24 24" width="58%" height="58%" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="3.5" fill="#fde047" stroke="none"/><path d="M7 18a4 4 0 0 1 0-8 5 5 0 0 1 9.5 1.5A3.3 3.3 0 0 1 16 18z" fill="#fff" stroke="none"/></svg></i><i class="ap " data-n="Notes" style="background:linear-gradient(160deg,#fde047,#ca8a04)"><svg viewBox="0 0 24 24" width="58%" height="58%" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12v16H6z" fill="#fff" stroke="none"/><path d="M9 9h6M9 13h6" stroke="#ca8a04"/></svg></i><i class="ap " data-n="Clock" style="background:linear-gradient(160deg,#374151,#030712)"><svg viewBox="0 0 24 24" width="58%" height="58%" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i><i class="ap " data-n="Settings" style="background:linear-gradient(160deg,#d1d5db,#6b7280)"><svg viewBox="0 0 24 24" width="58%" height="58%" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.5" fill="#fff" stroke="none"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></i><i class="ap " data-n="Music" style="background:linear-gradient(160deg,#fb7185,#be123c)"><svg viewBox="0 0 24 24" width="58%" height="58%" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17V6l9-2v11" /><circle cx="7" cy="17" r="2.2" fill="#fff"/><circle cx="16" cy="15" r="2.2" fill="#fff"/></svg></i><i class="ap " data-n="Calendar" style="background:linear-gradient(160deg,#ffffff,#e5e7eb)"><div class="cal"><small>SAT</small><b>28</b></div></i></div><div class="dock"><i class="ap " data-n="Phone" style="background:linear-gradient(160deg,#4ade80,#15803d)"><svg viewBox="0 0 24 24" width="58%" height="58%" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" fill="#fff" stroke="none"/></svg></i><i class="ap " data-n="Messages" style="background:linear-gradient(160deg,#6ee77a,#16a34a)"><svg viewBox="0 0 24 24" width="58%" height="58%" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z" fill="#fff" stroke="none"/></svg></i><i class="ap " data-n="Safari" style="background:linear-gradient(160deg,#60a5fa,#1d4ed8)"><svg viewBox="0 0 24 24" width="58%" height="58%" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z" fill="#fff"/></svg></i><i class="cidapp ap" data-n="CID" id="cidicon"><u>CID</u></i></div><div class="hint">Swipe up to open CID</div></div><div class="island"></div>
 <div class="status"><span id="clk">9:41</span><span class="r"><span class="sig"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:11px"></i></span><span class="bat"></span></span></div>
 <div class="scroller" id="scr"><main class="screen" id="screen">
 <div class="scan"></div><div class="sweep"></div>
@@ -250,20 +308,33 @@ button.ghost{background:#1a1838;box-shadow:none;min-height:38px;font-size:11px;c
   load();showId();render();
 })();
 </script>
-<script>
-(function(){var tr=document.getElementById('track'),ph=document.getElementById('phone');
-function u(){var r=tr.getBoundingClientRect(),max=tr.offsetHeight-window.innerHeight;if(window.__z){ph.style.transform='scale('+window.__zs+')';return}var p=Math.min(1,Math.max(0,-r.top/(max*0.7)));var e=1-Math.pow(1-p,3);ph.style.transform='rotateY('+(-180*(1-e))+'deg) rotateZ('+(-6*(1-e))+'deg) scale('+(0.75+0.25*e)+')'}
+
+
+<script>var st=document.getElementById("stars"),h="";for(var i=0;i<60;i++)h+="<i style=\"left:"+Math.random()*100+"%;top:"+Math.random()*100+"%;animation-delay:"+Math.random()*3+"s\"></i>";st.innerHTML=h</script><section class="feat"><h2>Built like a vault</h2><p class="sub">Every door has a lock, and every lock has a log.</p><div class="cards"><div class="card"><div class="ic"></div><h3>Clearance levels</h3><p>Full access, view-only, or blocked. What you see depends on how you got in.</p></div><div class="card"><div class="ic"></div><h3>Smart lockouts</h3><p>Three wrong codes start a cooldown. Five wrong trials blacklist the device.</p></div><div class="card"><div class="ic"></div><h3>Owner override</h3><p>Only the owner can issue unlock codes, one trial at a time.</p></div><div class="card"><div class="ic"></div><h3>Audit trail</h3><p>Every attempt is logged with the device ID.</p></div></div></section><div class="tick"><div>ENCRYPTED &nbsp;•&nbsp; MONITORED &nbsp;•&nbsp; LOGGED &nbsp;•&nbsp; VERIFIED &nbsp;•&nbsp; ENCRYPTED &nbsp;•&nbsp; MONITORED &nbsp;•&nbsp; LOGGED &nbsp;•&nbsp; VERIFIED &nbsp;•&nbsp; ENCRYPTED &nbsp;•&nbsp; MONITORED &nbsp;•&nbsp; LOGGED &nbsp;•&nbsp; VERIFIED &nbsp;•&nbsp; ENCRYPTED &nbsp;•&nbsp; MONITORED &nbsp;•&nbsp; LOGGED &nbsp;•&nbsp; VERIFIED &nbsp;•&nbsp;</div></div><section class="sec"><h2>How access works</h2><div class="steps"><div class="step"><h3>Enter your code</h3><p>Type your authorisation code on the terminal. Three tries per round.</p></div><div class="step"><h3>Get verified</h3><p>Your device ID is checked and every attempt is logged.</p></div><div class="step"><h3>See your level</h3><p>Full access, view-only or locked out, based on your clearance.</p></div></div></section><section class="sec"><h2>By the numbers</h2><div class="big"><div><b>256-bit</b><span>ENCRYPTION</span></div><div><b>24/7</b><span>MONITORING</span></div><div><b>100%</b><span>LOGGED</span></div><div><b>0</b><span>BREACHES</span></div></div></section><section class="sec"><h2>Questions</h2><details><summary>I entered the wrong code</summary><p>Three wrong tries start a 5 minute cooldown. You can request an unlock code from the owner.</p></details><details><summary>My device is blocked</summary><p>Send your Reference ID to the owner on WhatsApp. They will send an unlock code.</p></details><details><summary>Who can see my attempts?</summary><p>Only the owner. Each attempt is stored with the device ID.</p></details></section><footer class="f">CID // CENTRAL INTELLIGENCE DIVISION // ALL CONTENT FICTIONAL</footer><script>
+(function(){var tr=document.getElementById('track'),ph=document.getElementById('phone'),hs=document.getElementById('hs'),b=document.body;
+function u(){if(b.classList.contains('appmode'))return;var r=tr.getBoundingClientRect(),max=tr.offsetHeight-window.innerHeight;var p=Math.min(1,Math.max(0,-r.top/max));var a=Math.min(1,p/0.4),e=1-Math.pow(1-a,3);
+ph.style.transform='perspective(1200px) rotateX('+(32*(1-e))+'deg) translateY('+(60*(1-e))+'px) scale('+(0.78+0.22*e)+')';ph.style.opacity=0.2+0.8*e;
+var q=Math.min(1,Math.max(0,(p-0.45)/0.4)),q2=q*q*(3-2*q);hs.style.transform='translateY('+(-112*q2)+'%)';hs.style.opacity=1-q2*0.6}
 window.addEventListener('scroll',u,{passive:true});window.addEventListener('resize',u);u();
-function c(){var d=new Date();document.getElementById('clk').textContent=d.getHours()+':'+('0'+d.getMinutes()).slice(-2)}c();setInterval(c,20000)})();
-</script>
-<script>
-(function(){var ph=document.getElementById('phone'),h=document.querySelector('.home');
-function zin(){var sc=window.innerWidth/ph.offsetWidth*1.03;window.__zs=sc;window.__z=1;document.documentElement.style.overflow='hidden';document.body.style.overflow='hidden';ph.classList.add('zoomed');ph.style.transform='scale('+sc+')'}
-function zout(){window.__z=0;document.documentElement.style.overflow='';document.body.style.overflow='';ph.classList.remove('zoomed');if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();window.dispatchEvent(new Event('scroll'))}
-ph.addEventListener('focusin',function(e){if(/INPUT|TEXTAREA/.test(e.target.tagName))zin()});
-var y0=null;h.addEventListener('pointerdown',function(e){y0=e.clientY;});
-window.addEventListener('pointerup',function(e){if(y0!==null&&y0-e.clientY>25)zout();else if(y0!==null&&Math.abs(y0-e.clientY)<6)zout();y0=null});
+function enter(){b.classList.add('appmode')}
+function leave(){b.classList.remove('appmode');if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();u()}
+ph.addEventListener('focusin',function(e){if(/INPUT|TEXTAREA/.test(e.target.tagName))enter()});
+var h=document.querySelector('.home'),y0=null;h.addEventListener('pointerdown',function(e){y0=e.clientY;e.preventDefault()});
+window.addEventListener('pointerup',function(e){if(y0!==null&&(y0-e.clientY>25||Math.abs(y0-e.clientY)<6))leave();y0=null});
+document.getElementById('hsc').textContent=new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}).replace(/ ?[AP]M/i,'');
 })();
-</script>
-</body>
+</script><script>
+(function(){var ph=document.getElementById('phone'),T=document.getElementById('toast'),V=document.getElementById('vol'),vb=document.getElementById('vb'),vol=60,tt,vt;
+function toast(h,p){T.innerHTML='<b>'+h+'</b>'+p;T.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){T.classList.remove('on')},1800)}
+document.querySelectorAll('.ap').forEach(function(a){a.addEventListener('click',function(){
+ if(a.id==='cidicon'||a.dataset.n==='CID'){var tr=document.getElementById('track');window.scrollTo({top:tr.offsetTop+tr.offsetHeight-innerHeight,behavior:'smooth'});return}
+ toast(a.dataset.n,'This app is not available. Only CID is installed.')})});
+function showVol(){V.classList.add('on');vb.style.width=vol+'%';clearTimeout(vt);vt=setTimeout(function(){V.classList.remove('on')},1200)}
+document.getElementById('bu').onclick=function(){vol=Math.min(100,vol+10);showVol()};
+document.getElementById('bd').onclick=function(){vol=Math.max(0,vol-10);showVol()};
+document.getElementById('bm').onclick=function(){V.firstChild.nodeValue=V.firstChild.nodeValue==='🔇'?'🔊':'🔇';showVol()};
+document.getElementById('bl').onclick=function(){ph.classList.toggle('sleep')};
+document.getElementById('off').onclick=function(){ph.classList.remove('sleep')};
+})();
+</script></body>
 </html>
