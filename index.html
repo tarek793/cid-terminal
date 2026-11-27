@@ -85,6 +85,10 @@ button.ghost{background:transparent;min-height:44px}
     <p>Three wrong codes. Access is closed for a short cooldown.</p>
     <p>Try again in <b id="cd">5:00</b></p>
     <p class="ar" dir="rtl" lang="ar">تم قفل الدخول. جرّب تاني بعد 5 دقايق.</p>
+    <div class="devid"><small>DEVICE ID / رقم الجهاز</small><b id="devid2">--------</b></div>
+    <p style="font-size:12px">Want to skip the wait? Send this Device ID to the owner on WhatsApp for an unlock code.</p>
+    <div class="unl"><input id="ucode2" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="UNLOCK CODE"><button type="button" id="ugo2" disabled>UNLOCK</button><div class="err" id="uerr2" role="alert"></div></div>
+    <p style="margin:12px 0 0"><a class="wa" href="https://wa.me/201098501884" target="_blank" rel="noopener">WHATSAPP</a></p>
   </div>
 
   <div class="form" id="form">
@@ -206,11 +210,9 @@ button.ghost{background:transparent;min-height:44px}
   function h(str){var a=0xdeadbeef,b=0x41c6ce57;for(var i=0;i<str.length;i++){var c=str.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);return 4294967296*(2097151&b)+(a>>>0)}
   function codeFor(id){return ('00000000'+(h(SALT+id)%100000000)).slice(-8)}
   function devId(){var d;try{d=localStorage.getItem(DKEY)}catch(e){}if(!d){var A='ABCDEFGHJKMNPQRSTUVWXYZ23456789';d='';var r=new Uint8Array(8);(window.crypto||{getRandomValues:function(x){for(var i=0;i<x.length;i++)x[i]=Math.random()*256}}).getRandomValues(r);for(var i=0;i<8;i++)d+=A[r[i]%A.length];d=d.slice(0,4)+'-'+d.slice(4);try{localStorage.setItem(DKEY,d)}catch(e){}}return d}
-  function showId(){$('devid').textContent=devId()}
-  $('ucode').addEventListener('input',function(){$('ugo').disabled=!this.value.trim()});
-  function unlock(){var v=$('ucode').value.replace(/\D/g,'');if(v===codeFor(devId())){try{localStorage.removeItem(DKEY)}catch(e){}state=fresh();save();location.reload()}else{$('uerr').textContent='INVALID UNLOCK CODE.';$('ucode').value='';$('ugo').disabled=true}}
-  $('ugo').addEventListener('click',unlock);
-  $('ucode').addEventListener('keydown',function(e){if(e.key==='Enter')unlock()});
+  function showId(){$('devid').textContent=devId();$('devid2').textContent=devId()}
+  function unlock(n){var v=$('ucode'+n).value.replace(/\D/g,'');if(v===codeFor(devId())){try{localStorage.removeItem(DKEY)}catch(e){}if(state.blocked)state=fresh();else{state.lockUntil=0;state.phase=2;state.fails=0}save();location.reload()}else{$('uerr'+n).textContent='INVALID UNLOCK CODE.';$('ucode'+n).value='';$('ugo'+n).disabled=true}}
+  ['','2'].forEach(function(n){$('ucode'+n).addEventListener('input',function(){$('ugo'+n).disabled=!this.value.trim()});$('ugo'+n).addEventListener('click',function(){unlock(n)});$('ucode'+n).addEventListener('keydown',function(e){if(e.key==='Enter')unlock(n)})});
   load();showId();render();
 })();
 </script>
