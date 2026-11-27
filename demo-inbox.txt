@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CID // Inbox Demo</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;background:#03070a}
+body{font-family:ui-monospace,Menlo,Consolas,monospace;color:#8fe3c8;display:flex;justify-content:center;padding:20px 14px;min-height:100vh}
+.box{width:100%;max-width:480px;background:#070b0e;border:1px solid #1f4f42;border-radius:12px;padding:24px 18px;text-align:center}
+h1{font-size:22px;letter-spacing:.25em;color:#d9fff1;margin:0 0 4px}h2{letter-spacing:.2em;color:#d9fff1;margin:6px 0}
+p.s{font-size:11px;letter-spacing:.2em;opacity:.7;margin:0 0 18px}p{font-size:13px;line-height:1.6}
+input,textarea{width:100%;min-height:52px;background:#03070a;border:1px solid #1f4f42;border-radius:4px;color:#d9fff1;font:inherit;font-size:18px;text-align:center;letter-spacing:.2em;margin:8px 0;padding:0 10px}
+textarea{min-height:70px;font-size:14px;letter-spacing:0;text-align:left;padding:8px}
+button{width:100%;min-height:48px;background:#123a30;color:#d9fff1;border:1px solid #2c8a72;border-radius:4px;font:inherit;letter-spacing:.15em;cursor:pointer;margin-top:6px}
+button.red{background:#3a1218;border-color:#8a2c3a}button.sm{min-height:34px;width:auto;padding:0 12px;letter-spacing:.05em;font-size:12px}
+.err{color:#ff6b73;font-size:13px;min-height:18px}.hidden{display:none}.bad{color:#ff6b73}
+.demo{font-size:10px;letter-spacing:.2em;color:#ffd27a;border:1px dashed #7a6a2c;border-radius:4px;padding:4px;margin-bottom:14px}
+.big{font-size:34px;letter-spacing:.2em;color:#d9fff1}
+.tabs{display:flex;gap:6px;margin:10px 0}.tabs button{margin:0;min-height:38px;font-size:12px;letter-spacing:.05em}.tabs button.on{background:#2c8a72;color:#03070a}
+.lvl{font-size:11px;letter-spacing:.15em;padding:6px;border-radius:4px;margin:8px 0}.lvl.full{background:#0f3a2c;color:#8fffd0}.lvl.view{background:#3a300f;color:#ffd27a}
+.msg{text-align:left;border:1px solid #1f4f42;border-radius:6px;padding:10px;margin:8px 0;background:#0a1115}
+.msg b{color:#d9fff1;font-size:13px}.msg small{opacity:.7;display:block;margin-bottom:4px}.msg .act{margin-top:8px;display:flex;gap:6px}
+.lock{opacity:.8;border:1px dashed #5a2a2e;border-radius:6px;padding:14px;margin:8px 0;color:#ffb3b9;font-size:13px}
+a.lnk{font-size:11px;opacity:.6;color:#8fe3c8;cursor:pointer;text-decoration:underline;display:inline-block;margin-top:14px}
+.rst{margin-top:18px;font-size:10px;opacity:.5}
+</style></head><body><div class="box">
+<div class="demo">DEMO MODE · FAKE DATA ONLY</div>
+<div id="v"></div>
+<div class="rst"><a class="lnk" id="reset">reset demo</a></div>
+</div>
+<script>
+(function(){
+var SALT='nile-glass-7731',PW='DEMO1',PIN='2468',ADMIN='CIDBOSS7',COOL=5*60*1000;
+function h(str){var a=0xdeadbeef,b=0x41c6ce57;for(var i=0;i<str.length;i++){var c=str.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);return 4294967296*(2097151&b)+(a>>>0)}
+function code(id,perm){return('00000000'+(h(SALT+(perm?'PERM':'')+id)%100000000)).slice(-8)}
+var K='cid_inbox_demo',$=function(i){return document.getElementById(i)};
+function rid(){var A='ABCDEFGHJKLMNPQRSTUVWXYZ',N='23456789',s='';for(var i=0;i<4;i++)s+=A[Math.floor(Math.random()*A.length)];s+='-';for(i=0;i<4;i++)s+=N[Math.floor(Math.random()*N.length)];return s}
+function load(){try{var s=JSON.parse(localStorage.getItem(K));if(s)return s}catch(e){}return{id:rid(),mode:'fresh',fails:0,trials:0,until:0,badge:0}}
+var S=load();function save(){localStorage.setItem(K,JSON.stringify(S))}save();
+/* modes: fresh (first try, full path) | cool (cooldown) | trials (5 trials after cooldown) | black | codetrial | perm | permtrial */
+var MSGS={gmail:[{f:'Sara Ali',s:'Invoice for November',b:'Hi, attached is the invoice. Please confirm by Sunday.'},{f:'GitHub',s:'New sign-in to your account',b:'We noticed a sign-in from a new device.'}],
+outlook:[{f:'Prof. Mahmoud',s:'Project deadline',b:'The project is due Thursday 11:59 PM.'},{f:'Uni Registrar',s:'Registration opens',b:'Your registration window opens on Dec 3.'}],
+whatsapp:[{f:'Maher',s:'WhatsApp',b:'Bro, did you see the new page?'},{f:'Mom',s:'WhatsApp',b:'Call me when you are free.'}]};
+var TAB='whatsapp',LEVEL='view',M=null;
+function show(html){$('v').innerHTML=html}
+function login(msg){var left=S.mode==='trials'?(5-S.trials):null;
+show('<h1>SECURE ACCESS</h1><p class="s">ENTER PASSWORD</p><input id="pw" type="password" placeholder="••••••••••" autocomplete="off"><button id="go">ENTER</button><div class="err" id="err">'+(msg||'')+'</div>'+(left!==null?'<p>Trials left: <b>'+left+'</b></p>':'')+(S.mode==='codetrial'||S.mode==='permtrial'?'<p class="bad">ONE attempt only. A wrong password blacklists this device.</p>':'')+'<p style="opacity:.5;font-size:11px">demo password: DEMO1</p>');
+$('go').onclick=function(){check($('pw').value)};$('pw').onkeydown=function(e){if(e.key==='Enter')check($('pw').value)};$('pw').focus()}
+function check(p){p=(p||'').trim().toUpperCase();var ok=p===PW;
+if(S.mode==='fresh'){if(ok){return owner()}S.fails++;if(S.fails>=3){S.mode='cool';S.until=Date.now()+COOL;save();return cool()}save();return login('WRONG PASSWORD ('+S.fails+'/3)')}
+if(S.mode==='trials'){if(ok){return enter('view')}S.trials++;if(S.trials>=5){S.mode='black';save();return black()}save();return login('WRONG PASSWORD')}
+if(S.mode==='codetrial'){if(ok){return enter('view')}S.mode='perm';save();return black()}
+if(S.mode==='permtrial'){if(ok){return enter('view')}S.mode='perm';save();return black()}}
+function owner(){show('<h1>OWNER CHECK</h1><p class="s">PASSWORD OK · CONFIRM YOU ARE THE OWNER</p><input id="pin" type="password" inputmode="numeric" maxlength="4" placeholder="OWNER PIN"><button id="go">VERIFY</button><div class="err" id="err"></div><p class="bad">ONE attempt. A wrong PIN gives view-only access.</p><p style="opacity:.5;font-size:11px">demo PIN: 2468</p>');
+$('go').onclick=function(){enter($('pin').value.trim()===PIN?'full':'view')};$('pin').onkeydown=function(e){if(e.key==='Enter')$('go').click()}}
+function cool(){var t;function draw(){var r=S.until-Date.now();if(r<=0){clearInterval(t);S.mode='trials';S.trials=0;save();return login('Cooldown over. You have 5 trials.')}
+var m=Math.floor(r/60000),s=Math.floor(r%60000/1000);var el=$('cd');if(el)el.textContent=('0'+m).slice(-2)+':'+('0'+s).slice(-2)}
+show('<h1>COOLDOWN</h1><p class="s">TOO MANY WRONG ATTEMPTS</p><div class="big" id="cd">05:00</div><p>Device ID</p><h2>'+S.id+'</h2><input id="uc" type="text" placeholder="UNLOCK CODE" autocomplete="off"><button id="go">UNLOCK</button><div class="err" id="err"></div>');
+draw();t=setInterval(draw,1000);
+$('go').onclick=function(){var v=$('uc').value.trim();if(v.toUpperCase()===ADMIN||v===code(S.id,false)){clearInterval(t);S.mode='trials';S.trials=0;save();login('Unlocked. You have 5 trials.')}else $('err').textContent='INVALID CODE'}}
+function black(){var perm=S.mode==='perm';
+show('<h1 class="bad">BLOCKED</h1><p class="s">'+(perm?'THIS DEVICE HAS BEEN PERMANENTLY BLACKLISTED':'THIS DEVICE HAS BEEN BLACKLISTED')+'</p><p>Reference ID</p><h2>'+S.id+'</h2><a class="lnk" id="ihc">I have a code</a><div id="cb" class="hidden"><input id="uc" type="text" placeholder="UNLOCK CODE" autocomplete="off"><button id="go">UNLOCK</button><div class="err" id="err"></div></div>');
+$('ihc').onclick=function(){$('cb').classList.remove('hidden');$('ihc').classList.add('hidden')};
+$('go').onclick=function(){var v=$('uc').value.trim();if(v===code(S.id,perm)){S.mode=perm?'permtrial':'codetrial';save();login('')}else $('err').textContent='INVALID UNLOCK CODE'}}
+function enter(l){LEVEL=l;if(S.mode==='fresh'||S.mode==='trials'){S.mode='fresh';S.fails=0;S.trials=0;save()}inbox()}
+function inbox(){var full=LEVEL==='full';
+var tabs=full?['gmail','outlook','whatsapp']:['whatsapp'];if(tabs.indexOf(TAB)<0)TAB='whatsapp';
+var h='<h1>INBOX</h1><div class="lvl '+(full?'full':'view')+'">'+(full?'FULL ACCESS · OWNER VERIFIED':'VIEW ONLY · NO REPLY · NO DELETE')+'</div><div class="tabs">';
+tabs.forEach(function(t){h+='<button class="'+(t===TAB?'on':'')+'" data-t="'+t+'">'+t.toUpperCase()+'</button>'});h+='</div>';
+if(!full)h+='<div class="lock">Gmail and Outlook are locked for this session.</div>';
+if(!M)M=JSON.parse(JSON.stringify(MSGS));
+M[TAB].forEach(function(m,i){h+='<div class="msg"><small>'+m.f+' · '+m.s+'</small><b>'+m.b+'</b>'+(full?'<div class="act"><button class="sm" data-r="'+i+'">REPLY</button><button class="sm red" data-d="'+i+'">DELETE</button></div><div id="rp'+i+'"></div>':'')+'</div>'});
+h+='<button id="out" class="red">LOCK</button>';show(h);
+Array.prototype.forEach.call(document.querySelectorAll('[data-t]'),function(b){b.onclick=function(){TAB=b.getAttribute('data-t');inbox()}});
+Array.prototype.forEach.call(document.querySelectorAll('[data-d]'),function(b){b.onclick=function(){M[TAB].splice(+b.getAttribute('data-d'),1);inbox()}});
+Array.prototype.forEach.call(document.querySelectorAll('[data-r]'),function(b){b.onclick=function(){var i=b.getAttribute('data-r');$('rp'+i).innerHTML='<textarea id="rt'+i+'" placeholder="Reply (demo, not sent anywhere)"></textarea><button class="sm" id="sd'+i+'">SEND</button>';$('sd'+i).onclick=function(){var t=$('rt'+i).value.trim();if(t){$('rp'+i).innerHTML='<small>Reply sent (demo): '+t.replace(/</g,'&lt;')+'</small>'}}}});
+$('out').onclick=start}
+function start(){if(S.mode==='cool'){if(S.until>Date.now())return cool();S.mode='trials';S.trials=0;save()}
+if(S.mode==='black'||S.mode==='perm')return black();login('')}
+$('reset').onclick=function(){localStorage.removeItem(K);S=load();save();M=null;start()};
+start();
+})();
+</script></body></html>
