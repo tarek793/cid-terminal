@@ -538,7 +538,7 @@ function start(){run=true;i=-1;try{speechSynthesis.cancel()}catch(e){}
 br.classList.add('on');brt.innerHTML='WELCOME TO THE CID'.split('').map(function(c,j){return '<span style="animation-delay:'+(j*45)+'ms">'+(c==' '?'&nbsp;':c)+'</span>'}).join('');
 for(var q=br.querySelectorAll('.pt'),z=0;z<q.length;z++)q[z].remove();for(z=0;z<14;z++){var p=document.createElement('i');p.className='pt';p.style.cssText='left:'+Math.random()*100+'%;top:'+(55+Math.random()*40)+'%;animation-delay:'+Math.random()*5+'s';br.appendChild(p)}
 setTimeout(function(){br.classList.add("show")},30);step(0)}
-icon.addEventListener('click',function(){start()},true);
+document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#cidicon')&&!run)start()},true);
 
 document.getElementById('brm').onclick=function(e){e.stopPropagation();snd=!snd;this.textContent=snd?'SOUND ON':'SOUND OFF';if(!snd)try{speechSynthesis.cancel()}catch(x){}};
 
