@@ -217,7 +217,7 @@ body.appmode .sbtn{display:block!important;position:fixed;opacity:.35;z-index:30
 .brf .ctl{position:absolute;bottom:5%;left:0;right:0;display:flex;justify-content:center;gap:10px}.brf .ctl button{border:1px solid #ffffff33;background:#ffffff14;color:#fff;border-radius:20px;padding:8px 16px;font-size:12px;letter-spacing:.08em;backdrop-filter:blur(8px)}
 .brf .scn{position:absolute;left:0;right:0;height:90px;top:-90px;background:linear-gradient(transparent,#67e8f922,transparent);animation:scn 3.2s linear infinite;pointer-events:none}@keyframes scn{to{top:110%}}
 .brf .pt{position:absolute;width:3px;height:3px;border-radius:50%;background:#67e8f9;opacity:0;animation:ptf 5s linear infinite}@keyframes ptf{0%{opacity:0;transform:translateY(0)}20%{opacity:.8}100%{opacity:0;transform:translateY(-300px)}}
-</style></head>
+</style><script>try{if(/[?&]reset=1/.test(location.search)){localStorage.removeItem("cid-gate-v2");sessionStorage.removeItem("cid-resume")}}catch(e){}</script></head>
 <body>
 <div class="bg"></div><div class="grid"></div><div class="stars" id="stars"></div>
 <button class="xbtn" id="xb">⌄</button><div class="nav"><b>CID</b><span>SECURE TERMINAL</span></div>
@@ -697,6 +697,30 @@ function(){var r='';for(var k=0;k<10;k++)r+='<em style="--a:'+(k*36)+'deg"></em>
 function scene(k){br.setAttribute('data-s',k);var c=SC[k];stg.innerHTML=!c?'':(typeof c=='function'?c():c);wp.classList.remove('go');void wp.offsetWidth;wp.classList.add('go')}
 window.__scene=scene;
 new MutationObserver(function(){var m=/STEP\s+(\d+)/.exec(bn.textContent);if(m)scene(+m[1]-1)}).observe(bn,{childList:true,characterData:true,subtree:true});
+})();
+</script><script>(function(){
+var br=document.getElementById('brf'),bh=document.getElementById('brh');if(!br||!bh)return;
+var css=document.createElement('style');css.textContent=
+'.brf .card{background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;padding:6px 4px!important;min-height:0!important}'+
+'.brf .ttl{font-size:21px!important;font-weight:800;letter-spacing:.04em;text-shadow:0 0 18px #67e8f9aa,0 0 40px #6d5cff88;perspective:500px}'+
+'.brf .ttl.warn{text-shadow:0 0 18px #f87171aa,0 0 40px #ef444488}.brf .ttl.ok{text-shadow:0 0 18px #4ade80aa,0 0 40px #22c55e88}'+
+'.brf .ttl span.l{display:inline-block;animation-duration:.75s;animation-fill-mode:backwards;animation-delay:calc(var(--i)*55ms);animation-timing-function:cubic-bezier(.2,.9,.3,1.2)}'+
+'.brf[data-s="0"] .ttl span.l{animation-name:la0}.brf[data-s="1"] .ttl span.l{animation-name:la1}.brf[data-s="2"] .ttl span.l{animation-name:la2}.brf[data-s="3"] .ttl span.l{animation-name:la3}.brf[data-s="4"] .ttl span.l{animation-name:la4;animation-timing-function:steps(1)}.brf[data-s="5"] .ttl span.l{animation-name:la5}.brf[data-s="6"] .ttl span.l{animation-name:la6}'+
+'@keyframes la0{from{opacity:0;letter-spacing:.9em;filter:blur(10px)}to{opacity:1;filter:none}}'+
+'@keyframes la1{from{opacity:0;transform:translateX(-40px) skewX(30deg);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}'+
+'@keyframes la2{from{opacity:0;transform:rotateX(-100deg) translateY(10px)}to{opacity:1;transform:none}}'+
+'@keyframes la3{from{opacity:0;transform:translateY(-50px)}to{opacity:1;transform:none}}'+
+'@keyframes la4{0%{opacity:0}15%{opacity:1;transform:translate(-6px,2px);color:#22d3ee}30%{transform:translate(6px,-3px);color:#ef4444}45%{opacity:.3}60%{opacity:1;transform:translate(-3px,0);color:#fff}100%{opacity:1;transform:none}}'+
+'@keyframes la5{from{opacity:0;transform:scale(5) rotate(40deg);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}'+
+'@keyframes la6{0%{opacity:0;transform:scale(.2);filter:blur(10px)}60%{opacity:1;transform:scale(1.3);filter:drop-shadow(0 0 14px #4ade80)}100%{opacity:1;transform:none}}'+
+'.brf .num{animation:numin 1s ease-out both}@keyframes numin{from{opacity:0;letter-spacing:1.2em}to{opacity:1;letter-spacing:.3em}}'+
+'.brf .tx{font-size:14px!important;text-shadow:0 0 12px #6d5cff88}'+
+'.brf .ar:not(.hl){opacity:0;filter:blur(8px);transform:translateY(8px)}.brf .ar{transition:opacity .6s,filter .6s,transform .6s;font-size:15px!important}'+
+'.brf .ar.hl{opacity:1;filter:none;transform:none;animation:arhl 1.4s ease-out}@keyframes arhl{0%{letter-spacing:.5em;text-shadow:0 0 30px #7dd3fc}100%{letter-spacing:normal}}';
+document.head.appendChild(css);
+var busy=false;
+function split(){if(busy)return;var t=bh.textContent;if(!t||bh.querySelector('.l'))return;busy=true;var n=0;bh.innerHTML=t.split(' ').map(function(w){return '<span style="display:inline-block;white-space:nowrap">'+w.split('').map(function(c){return '<span class="l" style="--i:'+(n++)+'">'+c.replace('&','&amp;')+'</span>'}).join('')+'</span>'}).join(' ');busy=false}
+new MutationObserver(split).observe(bh,{childList:true});
 })();
 </script></body>
 </html>
