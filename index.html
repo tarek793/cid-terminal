@@ -197,7 +197,30 @@ body.appmode .sbtn{display:block!important;position:fixed;opacity:.35;z-index:30
 .met{position:fixed;top:-10px;width:2px;height:90px;background:linear-gradient(#fff,transparent);transform:rotate(35deg);opacity:0;pointer-events:none;z-index:1;animation:mt 5s linear infinite}@keyframes mt{0%{opacity:0;transform:translate(0,0) rotate(35deg)}8%{opacity:.8}30%,100%{opacity:0;transform:translate(-420px,640px) rotate(35deg)}}
 .hero .pill{animation:up .9s backwards,pg 3s ease-in-out infinite}@keyframes pg{50%{box-shadow:0 0 24px #6d5cff88}}
 </style>
-<style>body.appmode .hero,body.appmode .feat,body.appmode .sec,body.appmode .tick,body.appmode footer.f,body.appmode .nav,body.appmode .met{visibility:hidden!important}</style></head>
+<style>body.appmode .hero,body.appmode .feat,body.appmode .sec,body.appmode .tick,body.appmode footer.f,body.appmode .nav,body.appmode .met{visibility:hidden!important}</style><style>.brf{position:absolute;inset:0;z-index:66;display:none;flex-direction:column;align-items:center;justify-content:center;padding:14% 7% 10%;background:radial-gradient(70% 45% at 50% 30%,#4f46e5aa,transparent),#05040bf0;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#fff;text-align:center;opacity:0;transition:opacity .5s;overflow:hidden}
+.brf.on{display:flex}.brf.show{opacity:1}
+.brf .rd{position:relative;width:34%;aspect-ratio:1;margin-bottom:6%}
+.brf .rd i{position:absolute;inset:0;border-radius:50%;border:1.5px solid #67e8f9;opacity:0;animation:rdp 2.4s ease-out infinite}.brf .rd i:nth-child(2){animation-delay:.8s}.brf .rd i:nth-child(3){animation-delay:1.6s}
+@keyframes rdp{0%{transform:scale(.2);opacity:.9}100%{transform:scale(1.9);opacity:0}}
+.brf .rd b{position:absolute;inset:22%;border-radius:50%;background:conic-gradient(from 0deg,#67e8f9,#6d5cff,#67e8f9);animation:spin 3s linear infinite;box-shadow:0 0 30px #67e8f9aa}.brf .rd b:after{content:"CID";position:absolute;inset:3px;border-radius:50%;background:#0a0919;display:flex;align-items:center;justify-content:center;font-weight:800;letter-spacing:.14em;font-size:11px;animation:spinr 3s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes spinr{to{transform:rotate(-360deg)}}
+.brf h2{margin:0 0 4px;font-size:21px;white-space:nowrap;letter-spacing:.08em;font-weight:800;color:#fff;text-shadow:0 0 18px #6d5cffcc,0 0 40px #67e8f988;animation:glow 2s ease-in-out infinite alternate}@keyframes glow{to{text-shadow:0 0 26px #67e8f9,0 0 60px #6d5cff}}
+@keyframes shine{to{background-position:-200% 0}}
+.brf h2 span{display:inline-block;opacity:0;transform:translateY(14px) scale(1.6);filter:blur(6px);animation:ltr .55s forwards cubic-bezier(.2,.9,.3,1.2)}
+@keyframes ltr{to{opacity:1;transform:none;filter:none}}
+.brf .card{width:100%;margin-top:4%;padding:16px 14px;border-radius:20px;background:linear-gradient(145deg,#ffffff18,#ffffff08);border:1px solid #ffffff2a;box-shadow:0 0 40px #6d5cff33,inset 0 0 30px #ffffff08;min-height:150px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.brf .card.in{animation:cin .6s cubic-bezier(.2,.9,.3,1.1)}@keyframes cin{0%{opacity:0;transform:translateX(60px) rotateY(40deg) scale(.9)}100%{opacity:1;transform:none}}
+.brf .num{font-size:11px;letter-spacing:.3em;color:#67e8f9}
+.brf .ttl{font-size:17px;font-weight:700}
+.brf .tx{font-size:13px;line-height:1.5;opacity:.92;min-height:3em}.brf .tx:after{content:"|";animation:bl 1s steps(1) infinite;color:#67e8f9}.brf .tx.done:after{content:""}
+@keyframes bl{50%{opacity:0}}
+.brf .ar{font-size:13px;opacity:.75;direction:rtl}
+.brf .warn{color:#fca5a5}.brf .ok{color:#86efac}
+.brf .dots{display:flex;gap:7px;margin-top:5%}.brf .dots i{width:7px;height:7px;border-radius:50%;background:#ffffff33;transition:.3s}.brf .dots i.a{background:#67e8f9;width:22px;border-radius:4px;box-shadow:0 0 12px #67e8f9}.brf .dots i.d{background:#6d5cff}
+.brf .ctl{position:absolute;bottom:5%;left:0;right:0;display:flex;justify-content:center;gap:10px}.brf .ctl button{border:1px solid #ffffff33;background:#ffffff14;color:#fff;border-radius:20px;padding:8px 16px;font-size:12px;letter-spacing:.08em;backdrop-filter:blur(8px)}
+.brf .scn{position:absolute;left:0;right:0;height:90px;top:-90px;background:linear-gradient(transparent,#67e8f922,transparent);animation:scn 3.2s linear infinite;pointer-events:none}@keyframes scn{to{top:110%}}
+.brf .pt{position:absolute;width:3px;height:3px;border-radius:50%;background:#67e8f9;opacity:0;animation:ptf 5s linear infinite}@keyframes ptf{0%{opacity:0;transform:translateY(0)}20%{opacity:.8}100%{opacity:0;transform:translateY(-300px)}}
+</style></head>
 <body>
 <div class="bg"></div><div class="grid"></div><div class="stars" id="stars"></div>
 <button class="xbtn" id="xb">⌄</button><div class="nav"><b>CID</b><span>SECURE TERMINAL</span></div>
@@ -482,5 +505,42 @@ t();bt();setInterval(t,1000);
 setInterval(function(){if(lvl>3){lvl--;bt()}},20000);
 var st=document.createElement('style');st.textContent='.hs,.lk{background-size:140% 140%,140% 140%,100% 100%!important;animation:bgm 14s ease-in-out infinite alternate}@keyframes bgm{0%{background-position:50% 50%,50% 50%,0 0;filter:hue-rotate(0)}100%{background-position:30% 25%,70% 75%,0 0;filter:hue-rotate(35deg)}}';document.head.appendChild(st)})();</script><script>(function(){var f;try{f=sessionStorage.getItem('cid-resume');sessionStorage.removeItem('cid-resume')}catch(e){}if(!f)return;try{history.scrollRestoration='manual'}catch(e){}
 function go(){var tr=document.getElementById('track');window.scrollTo(0,tr.offsetTop+tr.offsetHeight-innerHeight);window.dispatchEvent(new Event('scroll'));document.body.classList.add('appmode')}
-go();setTimeout(go,150);setTimeout(go,600);window.addEventListener('load',function(){go();setTimeout(go,300)})})();</script></body>
+go();setTimeout(go,150);setTimeout(go,600);window.addEventListener('load',function(){go();setTimeout(go,300)})})();</script><script>(function(){var d=document.querySelector('.display'),f=document.querySelector('.front'),b=document.body;
+function fix(){[d,f,document.querySelector('.stick'),document.querySelector('.phone')].forEach(function(e){if(e&&(e.scrollTop||e.scrollLeft)){e.scrollTop=0;e.scrollLeft=0}})}
+[d,f].forEach(function(e){e&&e.addEventListener('scroll',fix,{passive:true})});
+document.addEventListener('focusin',function(e){if(!/INPUT|TEXTAREA/.test(e.target.tagName))return;b.classList.add('typing');fix();setTimeout(fix,50);setTimeout(fix,250);setTimeout(fix,600)});
+document.addEventListener('focusout',function(){setTimeout(function(){if(!/INPUT|TEXTAREA/.test((document.activeElement||{}).tagName||'')){b.classList.remove('typing');fix()}},50)});
+if(window.visualViewport)visualViewport.addEventListener('resize',function(){fix();setTimeout(fix,100)});
+var st=document.createElement('style');st.textContent='body.typing .hs,body.typing .lk,body.typing .cc,body.typing .appview{visibility:hidden!important}.display{overflow:clip!important}.front{overflow:clip}';document.head.appendChild(st)})();</script><script>(function(){
+var D=document.querySelector('.display'),icon=document.getElementById('cidicon');if(!D||!icon)return;
+D.insertAdjacentHTML('beforeend','<div class="brf" id="brf"><div class="scn"></div><div class="rd"><i></i><i></i><i></i><b></b></div><h2 id="brt"></h2><div class="card" id="brc"><div class="num" id="brn"></div><div class="ttl" id="brh"></div><div class="tx" id="brx"></div><div class="ar" id="bra"></div></div><div class="dots" id="brd"></div><div class="ctl"><button id="brm">SOUND ON</button></div></div>');
+var br=document.getElementById('brf'),brt=document.getElementById('brt'),card=document.getElementById('brc'),bn=document.getElementById('brn'),bh=document.getElementById('brh'),bx=document.getElementById('brx'),ba=document.getElementById('bra'),dots=document.getElementById('brd');
+var S=[
+{h:'WELCOME',s:'Welcome to the CID.',t:'Welcome to the CID. This is a restricted terminal. Here is how to get in.',a:'اهلا بيك في CID. ده تيرمنال مقفول، وده الشرح.',c:''},
+{h:'ENTER YOUR CODE',s:'Step one. Enter your authorisation code, then tap Authenticate.',t:'Type your authorisation code in the box and tap AUTHENTICATE.',a:'اكتب الكود واضغط AUTHENTICATE.',c:'ok'},
+{h:'THREE TRIES',s:'You get three attempts. After three wrong codes, the terminal locks for five minutes.',t:'3 wrong codes = the terminal locks for 5 minutes. You can wait, or ask the owner for an unlock code.',a:'٣ محاولات غلط = قفل ٥ دقايق.',c:'warn'},
+{h:'FIVE MORE',s:'After the cooldown you get five more tries. Five wrong codes blacklist this device.',t:'After the cooldown you get 5 more tries. 5 more wrong codes = your device is blacklisted.',a:'بعد الدقايق ليك ٥ محاولات. لو غلطت فيهم الجهاز يتحظر.',c:'warn'},
+{h:'IF YOU ARE BLACKLISTED',s:'If you are blacklisted, send your Reference I D to the owner on WhatsApp. He will send you an unlock code.',t:'Blacklisted? Send your Reference ID to the owner on WhatsApp. He will send you an unlock code. Tap "I have a code" to enter it.',a:'لو اتحظرت ابعت الـ Reference ID للمالك على واتساب وهيبعتلك كود.',c:''},
+{h:'ONE LAST CHANCE',s:'With an unlock code you get exactly one attempt. A wrong password then blacklists this device permanently.',t:'After an unlock code you get exactly ONE password attempt. A wrong password = permanent blacklist.',a:'بعد كود الفك: محاولة واحدة بس. لو غلطت الحظر يبقى نهائي.',c:'warn'},
+{h:'GOOD LUCK, AGENT',s:'Good luck, agent.',t:'You are cleared to proceed. Good luck, agent.',a:'بالتوفيق يا عميل.',c:'ok'}];
+var snd=true,i=-1,tm=null,ty=null,run=false,voice=null;
+function pickV(){var v=(window.speechSynthesis&&speechSynthesis.getVoices())||[];voice=v.find(function(x){return /en[-_](GB|US)/i.test(x.lang)&&/(male|daniel|google uk english male|alex|arthur|fred)/i.test(x.name)})||v.find(function(x){return /^en/i.test(x.lang)})||null}
+if(window.speechSynthesis){pickV();speechSynthesis.onvoiceschanged=pickV}
+function say(t,cb){var done=false;function fin(){if(done)return;done=true;cb&&cb()}
+if(!snd||!window.speechSynthesis){setTimeout(fin,Math.max(2200,t.length*55));return}
+try{var u=new SpeechSynthesisUtterance(t);if(voice)u.voice=voice;u.lang=(voice&&voice.lang)||'en-GB';u.rate=.92;u.pitch=.8;u.onend=fin;u.onerror=fin;speechSynthesis.speak(u);setTimeout(fin,t.length*110+4000)}catch(e){setTimeout(fin,2500)}}
+function type(el,t){clearInterval(ty);el.classList.remove('done');el.textContent='';var k=0;ty=setInterval(function(){el.textContent=t.slice(0,++k);if(k>=t.length){clearInterval(ty);el.classList.add('done')}},22)}
+function dts(){dots.innerHTML=S.map(function(_,j){return '<i class="'+(j<i?'d':j==i?'a':'')+'"></i>'}).join('')}
+function step(n){i=n;if(i>=S.length){end();return}var o=S[i];dts();bn.textContent='STEP '+(i+1)+' / '+S.length;bh.textContent=o.h;bh.className='ttl '+o.c;ba.textContent=o.a;card.classList.remove('in');void card.offsetWidth;card.classList.add('in');type(bx,o.t);
+say(o.s,function(){if(!run)return;clearTimeout(tm);tm=setTimeout(function(){if(run&&i===n)step(n+1)},700)})}
+function end(){run=false;clearTimeout(tm);clearInterval(ty);try{speechSynthesis.cancel()}catch(e){}br.classList.remove('show');setTimeout(function(){br.classList.remove('on')},500)}
+function start(){run=true;i=-1;try{speechSynthesis.cancel()}catch(e){}
+br.classList.add('on');brt.innerHTML='WELCOME TO THE CID'.split('').map(function(c,j){return '<span style="animation-delay:'+(j*45)+'ms">'+(c==' '?'&nbsp;':c)+'</span>'}).join('');
+for(var q=br.querySelectorAll('.pt'),z=0;z<q.length;z++)q[z].remove();for(z=0;z<14;z++){var p=document.createElement('i');p.className='pt';p.style.cssText='left:'+Math.random()*100+'%;top:'+(55+Math.random()*40)+'%;animation-delay:'+Math.random()*5+'s';br.appendChild(p)}
+setTimeout(function(){br.classList.add("show")},30);step(0)}
+icon.addEventListener('click',function(){start()},true);
+
+document.getElementById('brm').onclick=function(e){e.stopPropagation();snd=!snd;this.textContent=snd?'SOUND ON':'SOUND OFF';if(!snd)try{speechSynthesis.cancel()}catch(x){}};
+
+window.cidBrief=start})();</script></body>
 </html>
