@@ -2,1378 +2,1141 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#08090B">
-<title>Final Exam</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
+<meta name="theme-color" content="#05010f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Tribuna</title>
 <style>
-  :root{
-    --ink:#08090B; --surface:#101216; --surface2:#171A21; --surface3:#1E222B;
-    --line:rgba(255,255,255,.09); --line2:rgba(255,255,255,.14);
-    --text:#EDEFF3; --muted:#8B93A1; --dim:#666E7C;
-    --accent:#6C8CFF; --accent-soft:rgba(108,140,255,.14);
-    --ok:#3ED598; --warn:#F5A524; --bad:#F2545B;
-    --r:16px;
-  }
-  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html,body{margin:0;padding:0}
-  body{
-    background:
-      radial-gradient(900px 500px at 50% -10%, rgba(108,140,255,.10), transparent 60%),
-      var(--ink);
-    color:var(--text);
-    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    font-size:16px; line-height:1.5; -webkit-font-smoothing:antialiased;
-    min-height:100vh;
-  }
-  .mono{font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
-  .wrap{max-width:760px;margin:0 auto;padding:24px 20px 48px}
-  .chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:var(--surface2);border:1px solid var(--line);font-size:12px;color:var(--muted);letter-spacing:.02em}
-  .chip.accent{background:var(--accent-soft);border-color:rgba(108,140,255,.35);color:#A9BBFF}
-  h1{font-size:32px;line-height:1.15;letter-spacing:-.02em;margin:14px 0 6px;font-weight:640}
-  h2{font-size:18px;letter-spacing:-.01em;margin:0 0 10px;font-weight:600}
-  p{margin:0 0 12px;color:var(--muted)}
-  .lead{color:#B9C0CC;font-size:16px}
-  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px}
-  .row{display:flex;gap:12px;align-items:center}
-  .spread{justify-content:space-between}
-  .stack>*+*{margin-top:12px}
-  .meta{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 22px}
-  label.field{display:block;margin-bottom:14px}
-  label.field span{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
-  input[type=text],textarea{
-    width:100%;background:var(--surface2);border:1px solid var(--line2);border-radius:12px;
-    color:var(--text);padding:14px 14px;font-size:16px;font-family:inherit;outline:none;
-    transition:border-color .15s, background .15s;
-  }
-  input[type=text]:focus,textarea:focus{border-color:rgba(108,140,255,.6);background:var(--surface3)}
-  textarea{min-height:150px;resize:vertical;line-height:1.6}
-  button{font-family:inherit;font-size:15px;font-weight:560;border-radius:12px;border:1px solid transparent;padding:14px 18px;cursor:pointer;transition:transform .08s, background .15s, border-color .15s, opacity .15s}
-  button:active{transform:scale(.99)}
-  .btn-primary{background:var(--accent);color:#080B18;width:100%}
-  .btn-primary:hover{background:#829CFF}
-  .btn-primary:disabled{opacity:.4;cursor:not-allowed}
-  .btn-ghost{background:var(--surface2);border-color:var(--line2);color:var(--text)}
-  .btn-ghost:hover{background:var(--surface3)}
-  .btn-quiet{background:transparent;border-color:var(--line);color:var(--muted)}
-  .btn-sm{padding:9px 14px;font-size:14px;border-radius:10px}
-  .note{font-size:13px;color:var(--dim);line-height:1.5}
-  .err{background:rgba(242,84,91,.12);border:1px solid rgba(242,84,91,.35);color:#FFB4B8;padding:12px 14px;border-radius:12px;font-size:14px;margin-bottom:14px}
+:root{
+  --pink:#ff2d92; --cyan:#25e6ff; --violet:#8b5cff; --ink:#05010f;
+  --ease:cubic-bezier(.22,.9,.18,1);
+  --sheet-h:calc(100% - 232px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--ink);color:#efe9ff;
+  font-family:-apple-system,"SF Pro Text","Helvetica Neue",Arial,sans-serif;
+  overflow:hidden;overscroll-behavior:none;-webkit-font-smoothing:antialiased;
+  -webkit-user-select:none;user-select:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 
-  /* ---------- exam shell ---------- */
-  .shell{min-height:100vh;display:flex;flex-direction:column}
-  .topbar{position:sticky;top:0;z-index:20;background:rgba(8,9,11,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-  .topbar-in{max-width:760px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:14px;justify-content:space-between}
-  .tb-left{flex:1;min-width:0}
-  .tb-course{font-size:13px;color:var(--text);font-weight:600;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .tb-sub{font-size:11px;color:var(--dim);letter-spacing:.04em;text-transform:uppercase}
-  .timer{font-size:26px;font-weight:600;letter-spacing:.02em;padding:2px 12px;border-radius:10px;background:var(--surface2);border:1px solid var(--line2);color:var(--text)}
-  .timer.warn{color:#FFD08A;border-color:rgba(245,165,36,.45);background:rgba(245,165,36,.10)}
-  .timer.bad{color:#FFA8AC;border-color:rgba(242,84,91,.5);background:rgba(242,84,91,.12);animation:pulse 1.6s infinite}
-  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.55}}
-  .tb-right{flex:1;min-width:0;text-align:right}
-  .tb-name{font-size:12px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .tb-var{font-size:11px;color:var(--dim);letter-spacing:.04em}
-  .progress{height:2px;background:rgba(255,255,255,.06)}
-  .progress i{display:block;height:100%;background:var(--accent);transition:width .3s}
+#app{position:fixed;inset:0;overflow:hidden;perspective:1100px;perspective-origin:50% 40%;
+  transform-style:preserve-3d}
 
-  .paper{flex:1;max-width:760px;width:100%;margin:0 auto;padding:22px 20px 120px}
-  .qmeta{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
-  .qnum{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
-  .qtext{font-size:21px;line-height:1.4;letter-spacing:-.01em;font-weight:560;margin:0 0 22px;color:#F4F6F9}
-  .opts{display:flex;flex-direction:column;gap:10px}
-  .opt{display:flex;gap:12px;align-items:flex-start;text-align:left;background:var(--surface);border:1px solid var(--line2);border-radius:14px;padding:15px 16px;color:var(--text);font-size:16px;line-height:1.45;cursor:pointer;width:100%;transition:border-color .12s, background .12s}
-  .opt:hover{background:var(--surface2)}
-  .opt .k{flex:0 0 26px;height:26px;border-radius:8px;background:var(--surface3);border:1px solid var(--line2);display:grid;place-items:center;font-size:12px;font-weight:600;color:var(--muted);font-family:ui-monospace,monospace}
-  .opt.on{border-color:rgba(108,140,255,.7);background:var(--accent-soft)}
-  .opt.on .k{background:var(--accent);border-color:var(--accent);color:#080B18}
+/* ---------- sky ---------- */
+.sky{position:absolute;inset:0;background:
+  radial-gradient(120% 70% at 50% 8%,#1a0a3d 0%,#0b0424 42%,#05010f 78%);}
+.stars,.stars2{position:absolute;inset:-10%;background-repeat:repeat;
+  background-image:radial-gradient(1.4px 1.4px at 20px 30px,rgba(255,255,255,.85),transparent),
+                   radial-gradient(1.2px 1.2px at 90px 140px,rgba(180,220,255,.7),transparent),
+                   radial-gradient(1px 1px at 160px 60px,rgba(255,255,255,.6),transparent),
+                   radial-gradient(1.6px 1.6px at 220px 190px,rgba(255,160,220,.7),transparent);
+  background-size:260px 240px;opacity:.55}
+.stars2{background-size:170px 190px;opacity:.35;transform:scale(1.4) rotate(18deg)}
+@keyframes tw{0%,100%{opacity:.28}50%{opacity:.6}}
+.stars{animation:tw 7s ease-in-out infinite}
+.stars2{animation:tw 11s ease-in-out infinite reverse}
 
-  .bottombar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(8,9,11,.9);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:12px 20px calc(12px + env(safe-area-inset-bottom))}
-  .bottombar-in{max-width:760px;margin:0 auto;display:flex;gap:10px;align-items:center}
-  .bottombar button{flex:1}
-  button:disabled{opacity:.35;cursor:default}
-  .roster{border-top:1px solid var(--line);margin-top:8px}
-  .rr{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}
-  .rc{letter-spacing:.06em;color:#C9D0DA;white-space:nowrap;font-size:12px}
-  .rn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text)}
-  .rt{font-size:11px;white-space:nowrap}
-  .bottombar .mid{flex:0 0 auto}
+.floor{position:absolute;left:-60%;right:-60%;bottom:-14%;height:64%;
+  transform:rotateX(74deg);transform-origin:50% 100%;
+  background-image:linear-gradient(rgba(37,230,255,.30) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(255,45,146,.26) 1px,transparent 1px);
+  background-size:44px 44px;
+  -webkit-mask-image:radial-gradient(60% 70% at 50% 40%,#000 0%,transparent 78%);
+  mask-image:radial-gradient(60% 70% at 50% 40%,#000 0%,transparent 78%)}
 
-  .sheet{position:fixed;inset:0;z-index:40;background:rgba(4,5,7,.7);backdrop-filter:blur(6px);display:none;align-items:flex-end;justify-content:center}
-  .sheet.open{display:flex}
-  .sheet-body{background:var(--surface);border:1px solid var(--line);border-radius:20px 20px 0 0;width:100%;max-width:760px;padding:20px 20px calc(24px + env(safe-area-inset-bottom));max-height:80vh;overflow:auto}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:8px;margin-top:14px}
-  .gn{aspect-ratio:1;border-radius:10px;border:1px solid var(--line2);background:var(--surface2);color:var(--muted);font-size:14px;font-weight:600;display:grid;place-items:center;cursor:pointer;font-family:ui-monospace,monospace}
-  .gn.done{background:rgba(62,213,152,.14);border-color:rgba(62,213,152,.4);color:#9BEBC7}
-  .gn.now{border-color:var(--accent);color:#C3CFFF;box-shadow:0 0 0 1px rgba(108,140,255,.5) inset}
-  .gn.txt{background:rgba(245,165,36,.12);border-color:rgba(245,165,36,.35);color:#FFD08A}
-  .legend{display:flex;gap:16px;margin-top:16px;font-size:12px;color:var(--dim);flex-wrap:wrap}
-  .dot{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px;vertical-align:middle}
+/* ---------- stadium ---------- */
+.camera{position:absolute;inset:0;display:grid;place-items:center;
+  transform-style:preserve-3d;will-change:transform;padding-top:4vh}
+.stage{position:relative;transform-style:preserve-3d;
+  width:min(84vw,345px);aspect-ratio:3/2;
+  transform:perspective(1900px) rotateX(46deg) rotateZ(-33deg);
+  will-change:transform}
 
-  .banner{background:rgba(245,165,36,.12);border:1px solid rgba(245,165,36,.35);color:#FFD9A0;border-radius:12px;padding:12px 14px;font-size:14px;margin-bottom:16px;display:flex;gap:10px}
-  .banner b{color:#FFE7C2}
+.slab{position:absolute;inset:0;border-radius:8px;transform-style:preserve-3d;
+  background:
+    repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 14px,rgba(0,0,0,0) 14px 28px),
+    linear-gradient(150deg,#1b0a44,#12062e 55%,#0d0424);
+  box-shadow:0 0 0 1px rgba(37,230,255,.35),
+             0 0 34px rgba(255,45,146,.30),
+             0 0 90px rgba(139,92,255,.28),
+             inset 0 0 60px rgba(37,230,255,.10)}
+.slab::before{content:"";position:absolute;inset:0;border-radius:8px;
+  transform:translateZ(-16px) scale(1.02);
+  background:linear-gradient(150deg,#2a0d5e,#12062e);
+  box-shadow:0 0 0 1px rgba(255,45,146,.35),0 24px 60px rgba(0,0,0,.6)}
+.slab::after{content:"";position:absolute;inset:-1px;border-radius:9px;pointer-events:none;
+  background:linear-gradient(140deg,rgba(255,45,146,.55),rgba(37,230,255,.5) 55%,rgba(139,92,255,.55));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;padding:1.2px;opacity:.85}
 
-  .modal{position:fixed;inset:0;z-index:50;background:rgba(4,5,7,.75);backdrop-filter:blur(8px);display:none;place-items:center;padding:20px}
-  .modal.open{display:grid}
-  .modal-box{background:var(--surface);border:1px solid var(--line2);border-radius:18px;padding:22px;max-width:420px;width:100%}
-  .modal-box h2{font-size:19px;margin-bottom:8px}
-  .modal-actions{display:flex;gap:10px;margin-top:18px}
-  .modal-actions button{flex:1}
+.ln{position:absolute;background:rgba(235,240,255,.42);box-shadow:0 0 8px rgba(37,230,255,.35)}
+.ln.touch{left:0;right:0;height:1.2px}
+.ln.t1{top:0}.ln.t2{bottom:0}
+.ln.mid{top:50%;left:0;right:0;height:1px;opacity:.7}
+.circle{position:absolute;left:50%;top:50%;width:26%;aspect-ratio:1;transform:translate(-50%,-50%);
+  border:1.2px solid rgba(235,240,255,.42);border-radius:50%;box-shadow:0 0 10px rgba(37,230,255,.3)}
+.dotc{position:absolute;left:50%;top:50%;width:3px;height:3px;margin:-1.5px;border-radius:50%;
+  background:rgba(235,240,255,.75)}
+.box{position:absolute;border:1.2px solid rgba(235,240,255,.4);border-radius:2px}
+.box.far{left:50%;top:0;width:44%;height:15%;transform:translateX(-50%);border-top:0}
+.box.near{left:50%;bottom:0;width:44%;height:15%;transform:translateX(-50%);border-bottom:0}
+.box.f6{left:50%;top:0;width:22%;height:7%;transform:translateX(-50%);border-top:0;opacity:.6}
+.box.n6{left:50%;bottom:0;width:22%;height:7%;transform:translateX(-50%);border-bottom:0;opacity:.6}
 
-  /* ---------- states / results ---------- */
-  .center{text-align:center;padding:26px 0}
-  .big{font-size:44px;line-height:1;margin-bottom:14px}
-  .scorecard{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0}
-  .stat{flex:1 1 140px;background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
-  .stat .l{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--dim);margin-bottom:6px}
-  .stat .v{font-size:22px;font-weight:600;letter-spacing:-.01em}
-  .stat .v.sm{font-size:15px;line-height:1.35}
-  .stat .v.ok{color:var(--ok)} .stat .v.warn{color:var(--warn)}
-  .review{border-top:1px solid var(--line);padding:16px 0}
-  .review .rq{font-size:15px;color:#E4E8EE;margin-bottom:8px}
-  .review .ra{font-size:14px;color:var(--muted);margin:4px 0}
-  .review .ra.good{color:#8FE9C4} .review .ra.bad{color:#FFA8AC}
-  .tag{font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--line2);color:var(--muted);letter-spacing:.03em}
-  .tag.good{border-color:rgba(62,213,152,.4);color:#8FE9C4;background:rgba(62,213,152,.1)}
-  .tag.bad{border-color:rgba(242,84,91,.4);color:#FFA8AC;background:rgba(242,84,91,.1)}
-  .tag.warn{border-color:rgba(245,165,36,.4);color:#FFD08A;background:rgba(245,165,36,.1)}
+.goal{position:absolute;left:50%;width:15%;aspect-ratio:2.4;transform-style:preserve-3d;
+  border:1.6px solid rgba(37,230,255,.9);border-bottom:0;border-radius:2px 2px 0 0;
+  background:
+    repeating-linear-gradient(90deg,rgba(37,230,255,.30) 0 1px,transparent 1px 7px),
+    repeating-linear-gradient(0deg,rgba(37,230,255,.22) 0 1px,transparent 1px 7px),
+    linear-gradient(180deg,rgba(37,230,255,.14),rgba(37,230,255,.02));
+  box-shadow:0 0 14px rgba(37,230,255,.5),inset 0 0 12px rgba(37,230,255,.35)}
+.goal.far{top:0;transform:translate(-50%,-100%) rotateX(-90deg);transform-origin:50% 100%}
+.goal.near{bottom:0;transform:translate(-50%,100%) rotateX(90deg);transform-origin:50% 0}
 
-  /* ---------- admin ---------- */
-  .table{width:100%;border-collapse:collapse;font-size:14px}
-  .table th{text-align:left;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);font-weight:500;padding:10px 12px;border-bottom:1px solid var(--line)}
-  .table td{padding:12px;border-bottom:1px solid var(--line);color:#D7DCE4;vertical-align:middle}
-  .table tr.clickable{cursor:pointer}
-  .table tr.clickable:hover td{background:rgba(255,255,255,.025)}
-  .markbox{background:var(--surface2);border:1px solid var(--line2);border-radius:14px;padding:16px;margin-bottom:14px}
-  .markbox .ans{background:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:14px;color:#D7DCE4;white-space:pre-wrap;margin:8px 0 12px;line-height:1.55}
-  .markbox input{width:80px;background:var(--surface3);border:1px solid var(--line2);border-radius:8px;color:var(--text);padding:8px 10px;font-size:15px;font-family:ui-monospace,monospace;text-align:center}
-  @media (min-width:768px){
-    .wrap{padding:40px 24px 64px}
-    h1{font-size:38px}
-    .paper{padding:30px 24px 140px}
-    .qtext{font-size:23px}
-  }
+.mk{position:absolute;width:0;height:0;transform-style:preserve-3d}
+.mk i{position:absolute;left:-3.5px;top:-3.5px;width:7px;height:7px;border-radius:50%;
+  background:var(--cyan);box-shadow:0 0 10px var(--cyan),0 0 22px rgba(37,230,255,.6)}
+.mk.p i{background:var(--pink);box-shadow:0 0 10px var(--pink),0 0 22px rgba(255,45,146,.6)}
+.mk b{position:absolute;bottom:0;left:-.9px;width:1.8px;height:22px;transform-origin:50% 100%;
+  transform:rotateX(-90deg);
+  background:linear-gradient(to top,rgba(37,230,255,0),rgba(37,230,255,.85))}
+.mk.p b{background:linear-gradient(to top,rgba(255,45,146,0),rgba(255,45,146,.85))}
+
+.halo{position:absolute;left:50%;top:56%;width:120%;height:56%;
+  transform:translate(-50%,-50%) translateZ(-24px);pointer-events:none;
+  background:radial-gradient(50% 50% at 50% 50%,rgba(139,92,255,.34),rgba(255,45,146,.14) 45%,transparent 72%);
+  filter:blur(6px);opacity:.8;will-change:opacity}
+.flash{position:absolute;inset:-20%;border-radius:12px;pointer-events:none;opacity:0;
+  background:radial-gradient(50% 50% at 50% 50%,rgba(255,255,255,.9),rgba(255,45,146,.35) 45%,transparent 72%)}
+
+.hint{position:absolute;left:0;right:0;bottom:64px;text-align:center;
+  font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:rgba(239,233,255,.55);
+  transform:translateZ(60px)}
+@keyframes bob{0%,100%{opacity:.35;transform:translateZ(60px) translateY(0)}
+  50%{opacity:.8;transform:translateZ(60px) translateY(-4px)}}
+.hint{animation:bob 2.6s ease-in-out infinite}
+
+/* ---------- panel ---------- */
+.panel{position:absolute;left:0;right:0;bottom:0;height:var(--sheet-h);z-index:20;
+  display:flex;flex-direction:column;overflow:hidden;
+  border-radius:26px 26px 0 0;transform-origin:50% 100%;
+  background:linear-gradient(180deg,#150a33 0%,#0a0420 42%,#060212 100%);
+  border-top:1px solid rgba(255,45,146,.34);
+  box-shadow:0 -16px 50px rgba(255,45,146,.14),0 -2px 0 rgba(37,230,255,.12);
+  transform:translateY(103%) rotateX(16deg);opacity:0;will-change:transform}
+
+.phead{padding:14px 16px 10px;display:flex;align-items:baseline;gap:8px}
+.mark{font-size:19px;font-weight:800;letter-spacing:.18em;
+  background:linear-gradient(92deg,var(--pink),var(--violet) 45%,var(--cyan));
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.hdate{margin-left:auto;font-size:11.5px;letter-spacing:.06em;color:rgba(239,233,255,.5)}
+.tag{font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;padding:3px 7px;border-radius:999px;
+  border:1px solid rgba(255,45,146,.45);color:#ff8dc0;background:rgba(255,45,146,.10)}
+.tag.demo{margin-left:8px;font-size:8.5px;padding:2px 6px;vertical-align:middle;letter-spacing:.1em}
+
+.dates{display:flex;gap:6px;padding:0 12px 10px;overflow-x:auto;overflow-y:hidden;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.dates::-webkit-scrollbar{display:none}
+.d{flex:0 0 auto;width:52px;padding:7px 0 6px;border-radius:13px;text-align:center;
+  background:rgba(255,255,255,.045);border:1px solid rgba(139,92,255,.2);
+  display:flex;flex-direction:column;gap:1px;align-items:center}
+.d .dw{font-size:8.5px;letter-spacing:.13em;color:rgba(239,233,255,.42)}
+.d .dn{font-size:15px;font-weight:700;color:rgba(239,233,255,.82);font-variant-numeric:tabular-nums}
+.d .dc{font-size:8.5px;color:rgba(239,233,255,.34)}
+.d.on{border-color:rgba(255,45,146,.6);
+  background:linear-gradient(165deg,rgba(255,45,146,.32),rgba(139,92,255,.26));
+  box-shadow:0 0 18px rgba(255,45,146,.35),inset 0 1px 0 rgba(255,255,255,.16)}
+.d.on .dw,.d.on .dc{color:rgba(255,255,255,.75)}
+.d.on .dn{color:#fff}
+.d.now .dn::after{content:"";display:block;width:4px;height:4px;border-radius:50%;background:var(--cyan);
+  margin:2px auto 0;box-shadow:0 0 8px var(--cyan)}
+.ldot{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--pink);
+  margin-left:6px;vertical-align:middle;box-shadow:0 0 8px var(--pink);animation:tw 1.6s ease-in-out infinite}
+.tabs{display:flex;gap:6px;padding:0 12px 12px}
+.tab{flex:1;position:relative;padding:9px 0;border-radius:12px;font-size:11px;font-weight:700;
+  letter-spacing:.14em;color:rgba(239,233,255,.5);
+  background:rgba(255,255,255,.045);border:1px solid rgba(139,92,255,.22)}
+.tab.on{color:#fff;border-color:rgba(255,45,146,.55);
+  background:linear-gradient(160deg,rgba(255,45,146,.28),rgba(139,92,255,.22));
+  box-shadow:0 0 18px rgba(255,45,146,.35),inset 0 1px 0 rgba(255,255,255,.18)}
+.tab.on::after{content:"";position:absolute;left:22%;right:22%;bottom:-1px;height:2px;
+  background:linear-gradient(90deg,transparent,var(--cyan),transparent);
+  box-shadow:0 0 10px var(--cyan)}
+
+.list{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;
+  padding:2px 0 26px;transform-style:preserve-3d;perspective:900px}
+.lg{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:rgba(239,233,255,.38);
+  padding:14px 18px 8px}
+
+.card{position:relative;margin:0 13px 11px;padding:13px 13px 11px;border-radius:17px;
+  background:linear-gradient(158deg,rgba(44,20,86,.78),rgba(16,7,34,.9));
+  border:1px solid rgba(139,92,255,.26);
+  box-shadow:0 10px 26px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.07);
+  transform-style:preserve-3d}
+.card.live{border-color:rgba(255,45,146,.5);
+  box-shadow:0 0 0 1px rgba(255,45,146,.14),0 12px 30px rgba(255,45,146,.20),
+             inset 0 1px 0 rgba(255,255,255,.08)}
+.card.live::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:2px;border-radius:2px;
+  background:linear-gradient(var(--pink),var(--cyan));box-shadow:0 0 10px var(--pink)}
+.row{display:flex;align-items:center;gap:10px}
+.row+.row{margin-top:9px}
+.badge{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;flex:0 0 auto;
+  font-size:9.5px;font-weight:800;letter-spacing:.02em;color:#0a0418;
+  box-shadow:0 0 0 1px rgba(255,255,255,.14),0 3px 10px rgba(0,0,0,.4)}
+.tname{font-size:14.5px;font-weight:600;letter-spacing:.01em;white-space:nowrap;overflow:hidden;
+  text-overflow:ellipsis}
+.sc{margin-left:auto;font-variant-numeric:tabular-nums;font-size:19px;font-weight:800;
+  color:var(--cyan);text-shadow:0 0 14px rgba(37,230,255,.45);min-width:18px;text-align:right}
+.card.dim .sc{color:rgba(239,233,255,.45);text-shadow:none}
+.cfoot{display:flex;align-items:center;gap:7px;margin-top:10px;padding-top:9px;
+  border-top:1px dashed rgba(139,92,255,.22);font-size:10.5px;color:rgba(239,233,255,.45)}
+.pill{font-size:9.5px;font-weight:800;letter-spacing:.08em;padding:3px 7px;border-radius:6px;
+  background:linear-gradient(120deg,var(--pink),#ff5aa8);color:#1a0410;
+  box-shadow:0 0 14px rgba(255,45,146,.55)}
+.pill.ft{background:rgba(255,255,255,.09);color:rgba(239,233,255,.6);box-shadow:none}
+.pill.ns{background:rgba(37,230,255,.12);color:#8fe9ff;box-shadow:none;
+  border:1px solid rgba(37,230,255,.3)}
+
+.flip{display:inline-block;perspective:220px;transform-style:preserve-3d}
+.flip span{display:inline-block;transform-style:preserve-3d;backface-visibility:hidden}
+
+/* tables */
+.tb{margin:0 13px 10px;border-radius:16px;overflow:hidden;border:1px solid rgba(139,92,255,.2);
+  background:linear-gradient(158deg,rgba(40,18,80,.6),rgba(14,6,30,.8))}
+.tr{display:grid;grid-template-columns:18px 1fr 20px 20px 20px 56px 26px;align-items:center;gap:5px;
+  padding:9px 10px;font-size:12.5px;border-top:1px solid rgba(139,92,255,.13)}
+.fm{display:flex;gap:3px;justify-content:center}
+.fm i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.14)}
+.fm i.W{background:#35e08a;box-shadow:0 0 6px rgba(53,224,138,.6)}
+.fm i.D{background:#ffc44d;box-shadow:0 0 6px rgba(255,196,77,.5)}
+.fm i.L{background:var(--pink);box-shadow:0 0 6px rgba(255,45,146,.5)}
+.tr:first-child{border-top:0;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;
+  color:rgba(239,233,255,.35);padding:8px 11px}
+.tr .n{color:rgba(239,233,255,.4);font-size:11px;font-variant-numeric:tabular-nums}
+.tr .pts{text-align:right;font-weight:800;color:var(--cyan);font-variant-numeric:tabular-nums}
+.tr .tm{display:flex;align-items:center;gap:8px;min-width:0}
+.tr .tm span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.zone{box-shadow:inset 2px 0 0 var(--pink)}
+
+/* ---------- match sheet ---------- */
+.sheet{position:absolute;inset:0;z-index:40;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  background-color:#05010f;background-image:radial-gradient(90% 50% at 50% 0%,#170a3a 0%,#0a0420 45%,#05010f 100%);
+  transform-origin:50% 0%;transform:rotateX(-76deg) translateY(-8px) scale(.96);
+  opacity:0;pointer-events:none;will-change:transform;
+  padding:max(14px,env(safe-area-inset-top)) 0 40px}
+.mtop{display:flex;align-items:center;gap:10px;padding:6px 14px 2px}
+.back{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(255,255,255,.06);border:1px solid rgba(139,92,255,.28);
+  transform-style:preserve-3d;will-change:transform}
+.back svg{width:15px;height:15px}
+.mlg{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:rgba(239,233,255,.45)}
+
+.sb{display:flex;align-items:center;justify-content:center;gap:14px;padding:18px 14px 6px;
+  transform-style:preserve-3d}
+.sbt{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.sbt .badge{width:46px;height:46px;font-size:14px}
+.sbt .nm{font-size:12.5px;font-weight:600;line-height:1.25}
+.scores{display:flex;align-items:center;gap:8px;font-size:40px;font-weight:800;
+  font-variant-numeric:tabular-nums;color:#fff;text-shadow:0 0 26px rgba(37,230,255,.5);
+  transform-style:preserve-3d}
+.scores .sep{font-size:22px;color:rgba(239,233,255,.35);text-shadow:none}
+.mstat{text-align:center;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
+  color:#ff8dc0;padding-bottom:12px}
+
+.mmini{width:min(62vw,232px);aspect-ratio:3/2;margin:8px auto 24px;position:relative;
+  transform-style:preserve-3d;perspective:700px}
+.mmini .stage{width:100%;transform:perspective(700px) rotateX(56deg) rotateZ(-30deg)}
+
+.sec{margin:16px 14px 0}
+.sech{font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:rgba(239,233,255,.35);
+  margin:0 4px 9px}
+.bars{display:flex;flex-direction:column;gap:13px}
+.stat{font-variant-numeric:tabular-nums}
+.stl{display:flex;justify-content:space-between;align-items:baseline;font-size:11.5px;margin-bottom:5px}
+.stl span:first-child{font-weight:800;color:#8fe9ff}
+.stl span:last-child{font-weight:800;color:#ff8dc0}
+.stl span:nth-child(2){font-size:9px;letter-spacing:.15em;text-transform:uppercase;
+  color:rgba(239,233,255,.42)}
+.track{height:5px;border-radius:3px;background:rgba(255,255,255,.09);overflow:hidden}
+.fill{height:100%;border-radius:3px;transform-origin:0 50%;
+  background:linear-gradient(90deg,var(--cyan),var(--violet) 60%,var(--pink))}
+
+.tl{display:flex;flex-direction:column;gap:8px}
+.ev{display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:13px;
+  background:linear-gradient(158deg,rgba(40,18,80,.55),rgba(14,6,30,.75));
+  border:1px solid rgba(139,92,255,.18);font-size:12.5px;transform-style:preserve-3d}
+.ev .min{font-size:10.5px;font-weight:800;color:var(--cyan);font-variant-numeric:tabular-nums;
+  min-width:30px}
+.ev .ic{width:7px;height:7px;border-radius:2px;background:var(--pink);box-shadow:0 0 10px var(--pink)}
+.ev.cy .ic{background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+.ev .who{margin-left:auto;font-size:10px;color:rgba(239,233,255,.4)}
+
+.grab{width:36px;height:4px;border-radius:2px;background:rgba(255,255,255,.18);margin:6px auto 0}
+.seg{display:flex;gap:5px;margin:14px 14px 4px;position:relative;z-index:3}
+.sg{flex:1;padding:8px 0;border-radius:11px;text-align:center;font-size:10px;font-weight:700;
+  letter-spacing:.1em;color:rgba(239,233,255,.45);background:rgba(255,255,255,.04);
+  border:1px solid rgba(139,92,255,.18)}
+.sg.on{color:#fff;border-color:rgba(255,45,146,.55);
+  background:linear-gradient(160deg,rgba(255,45,146,.3),rgba(139,92,255,.22));
+  box-shadow:0 0 16px rgba(255,45,146,.3)}
+.msec{transform-style:preserve-3d;will-change:transform}
+.lu{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.luc{background:linear-gradient(158deg,rgba(40,18,80,.5),rgba(14,6,30,.75));
+  border:1px solid rgba(139,92,255,.18);border-radius:14px;padding:9px 8px}
+.luh{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:rgba(239,233,255,.4);
+  margin-bottom:7px;display:flex;justify-content:space-between}
+.pl{display:flex;align-items:center;gap:4px;padding:4px 1px;border-radius:7px;font-size:10.2px;
+  letter-spacing:-.01em;width:100%;text-align:left}
+.pl .nu{width:13px;text-align:right;font-size:9px;color:var(--cyan);font-variant-numeric:tabular-nums}
+.pl .pn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pl .po{margin-left:auto;font-size:8.5px;color:rgba(239,233,255,.32)}
+.empty{text-align:center;color:rgba(239,233,255,.4);font-size:11.5px;padding:26px 10px;line-height:1.6}
+.thd{display:flex;align-items:center;gap:12px;padding:6px 16px 4px}
+.thd .badge{width:54px;height:54px;font-size:16px}
+.thd h1{font-size:19px;margin:0;font-weight:700;letter-spacing:.01em}
+.thd .sub{font-size:10.5px;color:rgba(239,233,255,.45);margin-top:3px;letter-spacing:.06em}
+.form5{display:flex;gap:5px;margin-top:6px}
+.form5 i{width:16px;height:16px;border-radius:5px;display:grid;place-items:center;
+  font-size:8.5px;font-weight:800;font-style:normal;color:#0a0418}
+.form5 i.W{background:#35e08a}.form5 i.D{background:#ffc44d}.form5 i.L{background:var(--pink);color:#fff}
+.phd{padding:4px 16px 0}
+.phd .num{font-size:30px;font-weight:800;line-height:1;color:rgba(139,92,255,.55);
+  font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.phd h1{font-size:22px;margin:5px 0 2px;font-weight:700}
+.phd .sub{font-size:11px;color:var(--cyan);letter-spacing:.1em;text-transform:uppercase}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px}
+.kpi{background:linear-gradient(158deg,rgba(40,18,80,.55),rgba(14,6,30,.75));
+  border:1px solid rgba(139,92,255,.18);border-radius:13px;padding:11px 12px}
+.kpi .k{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:rgba(239,233,255,.4)}
+.kpi .v{font-size:20px;font-weight:800;margin-top:4px;color:#fff;font-variant-numeric:tabular-nums}
+.kpi .v small{font-size:11px;font-weight:600;color:rgba(239,233,255,.45);margin-left:3px}
 </style>
 </head>
 <body>
-<div id="app"></div>
-<script id="examdata" type="application/json">{
-  "course": {
-    "code": "BSDM501",
-    "title": "Social Media Management",
-    "section": "Winter 2026",
-    "exam": "Final exam",
-    "lecturer": "Dr. Sandra Metry"
-  },
-  "durationMinutes": 180,
-  "questionsPerVariant": 20,
-  "variantCount": 4,
-  "resultsWindowHours": 24,
-  "adminKey": "prototype-admin",
-  "questions": [
-    {
-      "id": "q01",
-      "type": "mcq",
-      "marks": 1,
-      "topic": "Content marketing",
-      "text": "Which sentence is the course's definition of content marketing?",
-      "options": [
-        "Any post a brand publishes on social media",
-        "A strategic approach that attracts and engages a defined audience with valuable, relevant and consistent content",
-        "Advertising that leads with the price and the offer",
-        "A paid campaign that buys reach from a platform"
-      ],
-      "answer": 1
-    },
-    {
-      "id": "q02",
-      "type": "mcq",
-      "marks": 1,
-      "topic": "Content marketing",
-      "text": "A brief says \"make them care about the brand\". Which of the three disciplines is it asking for?",
-      "options": [
-        "Copywriting",
-        "Storytelling",
-        "Content strategy",
-        "Search optimisation"
-      ],
-      "answer": 1
-    },
-    {
-      "id": "q03",
-      "type": "mcq",
-      "marks": 1,
-      "topic": "Content marketing",
-      "text": "A guide still draws 40% of its launch traffic two years later. Against the course's evergreen test it is:",
-      "options": [
-        "Evergreen, because it still earns traffic",
-        "Not evergreen: it has fallen below the test share of its launch level",
-        "Evergreen, because it is a guide and not a price list",
-        "Impossible to judge without its conversion rate"
-      ],
-      "answer": 1
-    },
-    {
-      "id": "q04",
-      "type": "mcq",
-      "marks": 1,
-      "topic": "Content marketing",
-      "text": "A landing page converts at 4% and the goal is 500 registrations. How much traffic must the content plan deliver?",
-      "options": [
-        "1,250 visits",
-        "12,500 visits",
-        "20,000 visits",
-        "2,000 visits"
-      ],
-      "answer": 1
-    },
-    {
-      "id": "q05",
-      "type": "mcq",
-      "marks": 1,
-      "topic": "Content marketing",
-      "text": "Which of these is one of the five reasons content fails?",
-      "options": [
-        "It was published weekly",
-        "It is brand-centric: it talks about the brand rather than the audience",
-        "It uses video rather than text",
-        "It is longer than 800 words"
-      ],
-      "answer": 1
-    },
-    {
-      "id": "q06",
-      "type": "mcq",
-      "marks": 1,
-      "topic": "Content marketing",
-      "text": "The content marketing matrix sorts content by its purpose. The four purposes are:",
-      "options": [
-        "Inform, persuade, remind, convert",
-        "Entertain, inspire, educate, convince",
-        "Awareness, interest, desire, action",
-        "Attract, engage, retain, delight"
-      ],
-      "answer": 1
-    },
-    {
-      "id": "q07",
-      "type": "mcq",
-      "marks": 1,
-      "topic": "Copywriting",
-      "text": "Which formula runs Promise, Picture, Proof, Push?",
-      "options": [
-        "AIDA",
-        "PAS",
-        "The 4Ps",
-        "BAB"
-      ],
-      "answer": 2
-    },
-    {
-      "id": "q08",
-      "type": "mcq",
-      "marks": 1,
-      "topic": "Copywriting",
-      "text": "PAS suits which reader?",
-      "options": [
-        "One who has never heard of the problem",
-        "One who already knows they have the problem",
-        "One who needs a table of evidence before anything else",
-        "One who is already a customer"
-      ],
-      "answer": 1
-    },
-    {
-      "id": "q09",
-      "type": "mcq",
-      "marks": 1,
-      "topic": "Copywriting",
-      "text": "In FAB, which part is the sentence that sells, and why?",
-      "options": [
-        "The feature, because it is checkable",
-        "The advantage, because it explains how the product works",
-        "The benefit, because it states what the customer gets",
-        "The proof, because it comes from a customer"
-      ],
-      "answer": 2
-    },
-    {
-      "id": "q10",
-      "type": "mcq",
-      "marks": 1,
-      "topic": "Copywriting",
-      "text": "The three C's of a headline, in the order the course ranks them, are:",
-      "options": [
-        "Clever, clear, concise",
-        "Concise, clear, clever",
-        "Clear, clever, concise",
-        "Clever, concise, clear"
-      ],
-      "answer": 1
-    },
-    {
-      "id": "q11",
-      "type": "mcq",
-      "marks": 1,
-      "topic": "Copywriting",
-      "text": "A piece runs AIDA but stops before the final stage. What has it done?",
-      "options": [
-        "It has informed and not converted",
-        "It has agitated without a solution",
-        "It has proved without a promise",
-        "It has bridged without a before state"
-      ],
-      "answer": 0
-    },
-    {
-      "id": "q12",
-      "type": "mcq",
-      "marks": 1,
-      "topic": "Copywriting",
-      "text": "How does the course separate persuasion from influence?",
-      "options": [
-        "Persuasion is for advertising, influence is for public relations",
-        "Persuasion works with facts and numbers; influence works with reputation, trust and relationship",
-        "Persuasion changes minds, influence changes behaviour",
-        "They are two names for the same thing"
-      ],
-      "answer": 1
-    },
-    {
-      "id": "q13",
-      "type": "mcq",
-      "marks": 1,
-      "topic": "Web experience",
-      "text": "What is the deck's one-sentence test for a web application?",
-      "options": [
-        "It has more than one page",
-        "It lets users do something, not just read something",
-        "It loads in under two seconds",
-        "It works on a phone"
-      ],
-      "answer": 1
-    },
-    {
-      "id": "q14",
-      "type": "mcq",
-      "marks": 1,
-      "topic": "Web experience",
-      "text": "A product page comes in at 1.87 MB, 96 requests, with the main content at 2.4 seconds. Against the course's working budget for a store it is:",
-      "options": [
-        "Inside the budget on every count",
-        "Over on weight and over on requests, though the main content is inside 2.5 seconds",
-        "Over on loading time only",
-        "Impossible to judge without the conversion rate"
-      ],
-      "answer": 1
-    },
-    {
-      "id": "q15",
-      "type": "mcq",
-      "marks": 1,
-      "topic": "Web experience",
-      "text": "What is the frame budget at 60 frames a second?",
-      "options": [
-        "About 60 milliseconds",
-        "About 16.7 milliseconds",
-        "About 100 milliseconds",
-        "About 6 milliseconds"
-      ],
-      "answer": 1
-    },
-    {
-      "id": "q16",
-      "type": "mcq",
-      "marks": 1,
-      "topic": "Web experience",
-      "text": "A user story has three parts. They are:",
-      "options": [
-        "The type of user, the goal, and the reason",
-        "The screen, the button and the action",
-        "The feature, the advantage and the benefit",
-        "The problem, the agitation and the solution"
-      ],
-      "answer": 0
-    },
-    {
-      "id": "q17",
-      "type": "mcq",
-      "marks": 1,
-      "topic": "Influencer marketing",
-      "text": "The deck's engagement rate formula is:",
-      "options": [
-        "Engagements divided by followers, times one hundred",
-        "(Likes + comments + shares) divided by reach, times one hundred",
-        "Reach divided by fee",
-        "Clicks divided by impressions, times one hundred"
-      ],
-      "answer": 1
-    },
-    {
-      "id": "q18",
-      "type": "mcq",
-      "marks": 1,
-      "topic": "Influencer marketing",
-      "text": "Why does the formula use reach rather than followers?",
-      "options": [
-        "Because reach is always larger",
-        "Because the question is how many of the people who actually saw it did something",
-        "Because followers can be bought",
-        "Because reach excludes paid traffic"
-      ],
-      "answer": 1
-    },
-    {
-      "id": "q19",
-      "type": "mcq",
-      "marks": 1,
-      "topic": "Influencer marketing",
-      "text": "A creator has 200,000 followers. Where does she sit on the deck's two ladders?",
-      "options": [
-        "Macro on both",
-        "Mid-tier on the payment ladder, and the size ladder leaves 100k to 500k with no tier",
-        "Micro on the size ladder and mid-tier on the payment ladder",
-        "She cannot be placed on either ladder"
-      ],
-      "answer": 1
-    },
-    {
-      "id": "q20",
-      "type": "mcq",
-      "marks": 1,
-      "topic": "Influencer marketing",
-      "text": "The payment pyramid puts a micro creator's fee in which band?",
-      "options": [
-        "$10 to $100",
-        "$100 to $500",
-        "$500 to $5,000",
-        "$5,000 to $10,000"
-      ],
-      "answer": 1
-    },
-    {
-      "id": "q21",
-      "type": "mcq",
-      "marks": 1,
-      "topic": "Influencer marketing",
-      "text": "The win-win-win triangle has three corners. They are:",
-      "options": [
-        "The brand, the platform and the agency",
-        "The brand, the creator and the audience",
-        "The creator, the audience and the algorithm",
-        "The brand, the agency and the audience"
-      ],
-      "answer": 1
-    },
-    {
-      "id": "q22",
-      "type": "mcq",
-      "marks": 1,
-      "topic": "Influencer marketing",
-      "text": "ROAS is calculated as:",
-      "options": [
-        "Revenue divided by the fee",
-        "Revenue minus the fee",
-        "The fee divided by revenue",
-        "Clicks divided by reach"
-      ],
-      "answer": 0
-    },
-    {
-      "id": "q23",
-      "type": "mcq",
-      "marks": 1,
-      "topic": "Research gaps",
-      "text": "A research gap is:",
-      "options": [
-        "A topic the researcher finds interesting",
-        "A missing insight in the literature, grounded in the studies actually reviewed",
-        "A question the course did not cover",
-        "A method that has not been used before"
-      ],
-      "answer": 1
-    },
-    {
-      "id": "q24",
-      "type": "mcq",
-      "marks": 1,
-      "topic": "Research gaps",
-      "text": "FINER stands for:",
-      "options": [
-        "Feasible, Interesting, Novel, Ethical, Relevant",
-        "Focused, Independent, Narrow, Empirical, Repeatable",
-        "Feasible, Independent, Novel, Ethical, Repeatable",
-        "Formal, Interesting, Neutral, Ethical, Relevant"
-      ],
-      "answer": 0
-    },
-    {
-      "id": "q25",
-      "type": "mcq",
-      "marks": 1,
-      "topic": "Research gaps",
-      "text": "The tutorial's basic research question format is:",
-      "options": [
-        "Does X cause Y?",
-        "How does X influence Y in context Z?",
-        "What is the effect of X?",
-        "Is there a relationship between X and Y?"
-      ],
-      "answer": 1
-    },
-    {
-      "id": "q26",
-      "type": "mcq",
-      "marks": 1,
-      "topic": "Research gaps",
-      "text": "The tutorial's three types of hypothesis are:",
-      "options": [
-        "Null, alternative and directional",
-        "Directional, mediation and moderation",
-        "Descriptive, relational and causal",
-        "Simple, compound and complex"
-      ],
-      "answer": 1
-    },
-    {
-      "id": "q27",
-      "type": "mcq",
-      "marks": 1,
-      "topic": "Copywriting practice",
-      "text": "What is the mechanical character limit for a headline that fits a typical post?",
-      "options": [
-        "40 characters",
-        "60 characters",
-        "78 characters",
-        "180 characters"
-      ],
-      "answer": 1
-    },
-    {
-      "id": "q28",
-      "type": "mcq",
-      "marks": 1,
-      "topic": "Influence Studio",
-      "text": "In the simulation, what is the first filter on a creator and what is the second?",
-      "options": [
-        "Fee first, then engagement rate",
-        "Engagement rate first, then cost per engagement",
-        "Audience size first, then category",
-        "Category first, then credibility"
-      ],
-      "answer": 1
-    },
-    {
-      "id": "q29",
-      "type": "mcq",
-      "marks": 1,
-      "topic": "Influence Studio",
-      "text": "Why is PR seeding budgeted as its own line in the simulation?",
-      "options": [
-        "Because it is cheaper than paid partnerships",
-        "Because about half of the seeded packages never produce a published post",
-        "Because it is paid on commission",
-        "Because it is the only part that can be measured"
-      ],
-      "answer": 1
-    },
-    {
-      "id": "q30",
-      "type": "mcq",
-      "marks": 1,
-      "topic": "SEO",
-      "text": "How does the simulation separate crawl, index and rank?",
-      "options": [
-        "Crawling is finding the page, indexing is keeping it, ranking is ordering it",
-        "Crawling is keeping the page, indexing is finding it, ranking is ordering it",
-        "All three are the same step measured differently",
-        "Crawling is for text, indexing is for images, ranking is for video"
-      ],
-      "answer": 0
-    },
-    {
-      "id": "q31",
-      "type": "mcq",
-      "marks": 1,
-      "topic": "SEO",
-      "text": "The page-experience benchmark for LCP is:",
-      "options": [
-        "Within 2.5 seconds",
-        "Under 100 milliseconds",
-        "0.10 or lower",
-        "Within 5 seconds"
-      ],
-      "answer": 0
-    },
-    {
-      "id": "q32",
-      "type": "mcq",
-      "marks": 1,
-      "topic": "SEO",
-      "text": "The page-experience benchmark for CLS is:",
-      "options": [
-        "Within 2.5 seconds",
-        "Under 100 milliseconds",
-        "0.10 or lower",
-        "Under 1.0"
-      ],
-      "answer": 2
-    },
-    {
-      "id": "q33",
-      "type": "mcq",
-      "marks": 1,
-      "topic": "SEO",
-      "text": "The four E-E-A-T dimensions are:",
-      "options": [
-        "Experience, Expertise, Authoritativeness, Trustworthiness",
-        "Engagement, Exposure, Authority, Traffic",
-        "Evidence, Expertise, Accuracy, Transparency",
-        "Experience, Evidence, Authority, Trust"
-      ],
-      "answer": 0
-    },
-    {
-      "id": "q34",
-      "type": "mcq",
-      "marks": 1,
-      "topic": "SEO",
-      "text": "How is a fix prioritised in the simulation?",
-      "options": [
-        "By effort alone",
-        "By impact divided by effort",
-        "By impact alone",
-        "By the order the audit found it"
-      ],
-      "answer": 1
-    },
-    {
-      "id": "w01",
-      "type": "short",
-      "marks": 3,
-      "topic": "Copywriting",
-      "options": null,
-      "text": "In two or three sentences, explain the difference between persuasion and influence as the course defines them, and say which one a new brand with no reputation has to rely on first."
-    },
-    {
-      "id": "w02",
-      "type": "long",
-      "marks": 7,
-      "topic": "Content strategy",
-      "options": null,
-      "text": "A store wants 500 registrations from a landing page that converts at 4%. Show the traffic the content plan must deliver, name the content marketing matrix quadrant you would lead with for a reader at the awareness stage and say why, and name two of the five reasons content fails that you would guard against in that plan."
-    }
-  ]
-}</script>
+<div id="app">
+  <div class="sky"><div class="stars"></div><div class="stars2"></div></div>
+  <div class="floor"></div>
+
+  <div class="camera" id="camera">
+    <div class="stage" id="stage">
+      <div class="halo"></div>
+      <div class="slab" id="slab"></div>
+      <div class="flash" id="flash"></div>
+    </div>
+    <div class="hint" id="hint">Tap to enter</div>
+  </div>
+
+  <section class="panel" id="panel">
+    <div class="phead">
+      <div class="mark">TRIBUNA</div>
+      <div class="tag" id="srctag">DEMO</div>
+      <div class="hdate" id="hdate">Wed 9 Dec</div>
+    </div>
+    <div class="dates" id="dates"></div>
+    <div class="tabs" id="tabs">
+      <button class="tab on" data-tab="scores">SCORES</button>
+      <button class="tab" data-tab="fixtures">FIXTURES</button>
+      <button class="tab" data-tab="tables">TABLES</button>
+    </div>
+    <div class="list" id="list"></div>
+  </section>
+
+  <section class="sheet" id="sheet"></section>
+</div>
+
 <script>
-(function () {
-  window.__PREVIEW__ = true;
-  'use strict';
-  var app = document.getElementById('app');
-  var state = { token: null, session: null, idx: 0, answers: {}, tick: null, focus: 0, dirty: {} };
+(function(){
+"use strict";
+const $=s=>document.querySelector(s);
+const EASE='cubic-bezier(.22,.9,.18,1)';
+let SPEED=1;              // 0.001 for instant jumps
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  function el(html) { var d = document.createElement('div'); d.innerHTML = html.trim(); return d.firstElementChild; }
-  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
-  /* ------------------------------------------------------------------
-   * Preview engine.
-   * This build has no server: the class list, the papers and the marks
-   * live in this browser's own storage. It is the same interface the real
-   * build talks to, so the pages behave identically; only the store differs.
-   * ------------------------------------------------------------------ */
-  var EXAM = JSON.parse(document.getElementById('examdata').textContent);
-  var LKEY = 'sm101_preview_v2';
+/* ---------------- data ---------------- */
+const SAMPLE={ date:'Wed 9 Dec', leagues:[
+ {name:'Egyptian Premier League', matches:[
+   {id:'e1',home:'Al Ahly',away:'Zamalek',hs:2,as:1,st:'LIVE',min:67,venue:'Cairo International',
+    stats:[[54,46],[11,7],[6,3],[5,2]],tl:[[12,'Goal','Al Ahly','Mostafa Mohamed'],[34,'Yellow','Zamalek','Nabil Emad'],[41,'Goal','Zamalek','Zizo'],[58,'Goal','Al Ahly','Hussein El Shahat'],[64,'Sub','Al Ahly','Emam Ashour']]},
+   {id:'e2',home:'Pyramids',away:'Petrojet',hs:0,as:0,st:'FT',venue:'30 June Stadium',
+    stats:[[61,39],[14,6],[4,1],[7,3]],tl:[[22,'Yellow','Petrojet','Ahmed Sobhi'],[70,'Sub','Pyramids','Fiston Mayele']]},
+   {id:'e3',home:'Ismaily',away:'Ceramica Cleopatra',hs:1,as:1,st:'FT',venue:'Ismailia Stadium',
+    stats:[[48,52],[9,10],[3,4],[4,6]],tl:[[18,'Goal','Ismaily','Nader Farag'],[77,'Goal','Ceramica Cleopatra','Ahmed Yasser Rayyan']]}
+ ]},
+ {name:'Premier League', matches:[
+   {id:'p1',home:'Man City',away:'Arsenal',hs:1,as:1,st:'FT',venue:'Etihad Stadium',
+    stats:[[58,42],[15,9],[5,4],[8,3]],tl:[[23,'Goal','Arsenal','Bukayo Saka'],[71,'Goal','Man City','Erling Haaland']]},
+   {id:'p2',home:'Liverpool',away:'Chelsea',hs:3,as:0,st:'FT',venue:'Anfield',
+    stats:[[55,45],[17,7],[8,2],[6,4]],tl:[[9,'Goal','Liverpool','Mohamed Salah'],[38,'Goal','Liverpool','Luis Diaz'],[66,'Goal','Liverpool','Cody Gakpo']]},
+   {id:'p3',home:'Tottenham',away:'Newcastle',hs:2,as:2,st:'LIVE',min:81,venue:'Tottenham Hotspur Stadium',
+    stats:[[51,49],[13,12],[6,5],[5,7]],tl:[[15,'Goal','Newcastle','Alexander Isak'],[44,'Goal','Tottenham','Son Heung-min'],[62,'Goal','Newcastle','Anthony Gordon'],[79,'Goal','Tottenham','James Maddison']]}
+ ]},
+ {name:'LaLiga', matches:[
+   {id:'l1',home:'Real Madrid',away:'Barcelona',hs:2,as:2,st:'LIVE',min:74,venue:'Santiago Bernabeu',
+    stats:[[47,53],[12,13],[6,6],[3,5]],tl:[[7,'Goal','Real Madrid','Vinicius Jr'],[29,'Goal','Barcelona','Lamine Yamal'],[53,'Goal','Barcelona','Robert Lewandowski'],[68,'Goal','Real Madrid','Jude Bellingham']]},
+   {id:'l2',home:'Atletico',away:'Sevilla',hs:1,as:0,st:'FT',venue:'Metropolitano',
+    stats:[[44,56],[8,9],[3,2],[2,5]],tl:[[56,'Goal','Atletico','Antoine Griezmann']]}
+ ]}
+]};
 
-  function dbRead() {
-    var d = null;
-    try { d = JSON.parse(localStorage.getItem(LKEY) || 'null'); } catch (e) { d = null; }
-    if (!d || !d.roster) {
-      d = { roster: {}, sessions: {}, releaseNowAt: null };
-      ['Sara Ahmed', 'Omar Khaled', 'Nour Adel'].forEach(function (n) {
-        var c = 'SM-' + rnd(4) + '-' + rnd(4);
-        d.roster[c] = { name: n, createdAt: Date.now() };
-      });
-      dbWrite(d);
-    }
-    return d;
+const FIXTURES={date:'Thu 10 Dec',leagues:[
+ {name:'Egyptian Premier League', matches:[
+   {id:'f1',home:'Smouha',away:'Al Masry',hs:null,as:null,st:'NS',ko:'15:00',venue:'Borg El Arab'},
+   {id:'f2',home:'Enppi',away:'ZED',hs:null,as:null,st:'NS',ko:'18:00',venue:'Cairo International'},
+   {id:'f3',home:'National Bank',away:'El Gouna',hs:null,as:null,st:'NS',ko:'20:30',venue:'Cairo International'}
+ ]},
+ {name:'Premier League', matches:[
+   {id:'f4',home:'Arsenal',away:'Aston Villa',hs:null,as:null,st:'NS',ko:'21:00',venue:'Emirates Stadium'},
+   {id:'f5',home:'Man United',away:'Brighton',hs:null,as:null,st:'NS',ko:'23:15',venue:'Old Trafford'}
+ ]}
+]};
+
+const TABLES=[{name:'Egyptian Premier League',rows:[
+ ['Al Ahly',12,9,2,1,26,11,29,'WWWDW'],['Zamalek',12,8,3,1,24,13,27,'WWDWW'],
+ ['Pyramids',12,7,3,2,21,12,24,'WDWLW'],['Ceramica Cleopatra',12,6,4,2,19,14,22,'DWWDL'],
+ ['Ismaily',12,5,4,3,15,15,19,'LWDWD'],['Petrojet',12,4,3,5,12,16,15,'LLDWL']
+]},{name:'Premier League',rows:[
+ ['Liverpool',16,12,3,1,38,15,39,'WWWWD'],['Arsenal',16,11,4,1,34,12,37,'DWWWW'],
+ ['Man City',16,10,4,2,36,18,34,'WWLDW'],['Chelsea',16,9,3,4,30,20,30,'LWWDL'],
+ ['Tottenham',16,8,4,4,31,24,28,'WLWDL'],['Newcastle',16,7,5,4,26,22,26,'DWLWD']
+]}];
+
+/* ---------------- helpers ---------------- */
+let T0=0; const TRACKED=[];
+function anim(el,kf,opt){
+  opt=opt||{};
+  const o={duration:(opt.duration||360)*SPEED,easing:opt.easing||EASE,delay:(opt.delay||0)*SPEED,
+           fill:opt.fill||'both'};
+  if(opt.iterations)o.iterations=opt.iterations;
+  if(opt.direction)o.direction=opt.direction;
+  const a=el.animate(kf,o);
+  TRACKED.push({a,at:performance.now()-T0});
+  return a;
+}
+const wait=ms=>new Promise(r=>setTimeout(r,ms*SPEED));
+function hsl(s){let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%360;return h}
+function badge(name){
+  const initials=name.replace(/[^A-Za-z ]/g,'').split(' ').filter(Boolean)
+    .map(w=>w[0]).slice(0,2).join('').toUpperCase();
+  const h=hsl(name);
+  return `<div class="badge" style="background:linear-gradient(150deg,hsl(${h} 90% 72%),hsl(${(h+48)%360} 88% 56%))">${initials}</div>`;
+}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---------------- stadium ---------------- */
+function buildPitch(el,opts){
+  opts=opts||{};
+  const mk=(x,y,p)=>`<div class="mk ${p?'p':''}" style="left:${x}%;top:${y}%"><i></i><b></b></div>`;
+  el.innerHTML=`
+    <div class="ln touch t1"></div><div class="ln touch t2"></div>
+    <div class="ln mid"></div>
+    <div class="circle"></div><div class="dotc"></div>
+    <div class="box far"></div><div class="box near"></div>
+    <div class="box f6"></div><div class="box n6"></div>
+    <div class="goal far"></div><div class="goal near"></div>
+    ${mk(30,26)}${mk(44,58)}${mk(62,34)}${mk(72,66)}${mk(38,78,1)}${mk(55,18,1)}`;
+}
+const stage=$('#stage'), slab=$('#slab'), camera=$('#camera');
+buildPitch(slab);
+slab.insertAdjacentHTML('afterbegin','');
+
+/* entrance: slab flies up from below, camera settles */
+function entrance(){
+  anim(camera,[
+    {transform:'translateZ(-900px) rotateX(-22deg) scale(.7)'},
+    {transform:'translateZ(0) rotateX(0) scale(1)'}
+  ],{duration:1150,easing:'cubic-bezier(.16,.86,.18,1)'});
+  const sa=anim(slab,[
+    {transform:'translateZ(-260px) rotateX(36deg) scale(.8)',opacity:0},
+    {transform:'translateZ(0) rotateX(0deg) scale(1)',opacity:1}
+  ],{duration:1050,easing:'cubic-bezier(.18,.9,.16,1)'});
+  settle(slab,'none',sa,1050);
+  document.querySelectorAll('.mk').forEach((m,i)=>{
+    anim(m,[{opacity:0,transform:'translateZ(0) scale(.2)'},{opacity:1,transform:'translateZ(0) scale(1)'}],
+      {duration:420,delay:420+i*90,easing:'cubic-bezier(.2,1.5,.4,1)'});
+  });
+  document.querySelectorAll('.goal').forEach((g,i)=>{
+    const base=i? 'translate(-50%,100%) rotateX(90deg)':'translate(-50%,-100%) rotateX(-90deg)';
+    anim(g,[{opacity:0,transform:base.replace(/rotateX\(-?90deg\)/,'rotateX(0deg)')},
+            {opacity:1,transform:base}],{duration:620,delay:300+i*120,easing:EASE});
+  });
+  const halo=document.querySelector('.halo');
+  if(halo)anim(halo,[{opacity:.3},{opacity:1},{opacity:.8}],
+    {duration:1400,delay:420,easing:'ease-out'});
+}
+
+/* ---------------- days ---------------- */
+const DAYS=[];
+(function(){
+  const base=new Date(); base.setHours(12,0,0,0);
+  for(let i=-3;i<=3;i++){
+    const d=new Date(base); d.setDate(d.getDate()+i);
+    const iso=d.toISOString().slice(0,10);
+    let h=0; for(const c of iso)h=(h*31+c.charCodeAt(0))%97;
+    DAYS.push({iso,dw:d.toLocaleDateString('en-GB',{weekday:'short'}).toUpperCase(),
+      dn:d.getDate(),count:6+h%9,now:i===0,
+      long:d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})});
   }
-  function dbWrite(d) { try { localStorage.setItem(LKEY, JSON.stringify(d)); } catch (e) {} }
-  function rnd(n) { var A = 'ACDEFGHJKLMNPQRTUVWXY34679', s = ''; for (var i = 0; i < n; i++) s += A.charAt(Math.floor(Math.random() * A.length)); return s; }
-  function norm(v) { return String(v || '').trim().toUpperCase().replace(/\s+/g, ''); }
-  function h32(str, salt) { var h = 2166136261, s = salt + '|' + String(str).trim().toLowerCase(); for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
-  function shuffle(arr, seed) { var a = arr.slice(), s = seed >>> 0; for (var i = a.length - 1; i > 0; i--) { s = (s * 1664525 + 1013904223) >>> 0; var j = s % (i + 1), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
-  function paperFor(code) {
-    var v = h32(code, 'variant') % EXAM.variantCount;
-    var written = EXAM.questions.filter(function (q) { return q.type !== 'mcq'; });
-    var objective = EXAM.questions.filter(function (q) { return q.type === 'mcq'; });
-    var want = Math.max(1, EXAM.questionsPerVariant - written.length);
-    return { variant: v, questions: shuffle(objective, h32(code, 'paper-' + v)).slice(0, want).concat(written) };
+})();
+
+/* ---------------- render list ---------------- */
+const state={tab:'scores',open:null,live:false,day:3,stack:[]};
+const list=$('#list'), panel=$('#panel'), sheet=$('#sheet');
+
+function cardHTML(m){
+  const live=m.st==='LIVE';
+  const dim=m.st==='NS';
+  const score=v=>v==null?'–':v;
+  return `<div class="card ${live?'live':''} ${dim?'dim':''}" data-mid="${m.id}">
+    <div class="row">${badge(m.home)}<div class="tname">${esc(m.home)}</div>
+      <div class="sc" data-s="h"><span class="flip"><span>${score(m.hs)}</span></span></div></div>
+    <div class="row">${badge(m.away)}<div class="tname">${esc(m.away)}</div>
+      <div class="sc" data-s="a"><span class="flip"><span>${score(m.as)}</span></span></div></div>
+    <div class="cfoot">
+      ${live?`<span class="pill">${m.min}'</span>`:m.st==='FT'?`<span class="pill ft">FT</span>`:`<span class="pill ns">${m.ko||''}</span>`}
+      <span>${esc(m.venue||'')}</span>
+    </div>
+  </div>`;
+}
+
+function renderDates(){
+  $('#dates').innerHTML=DAYS.map((d,i)=>`<button class="d ${i===state.day?'on':''} ${d.now?'now':''}"
+    data-d="${i}"><span class="dw">${d.dw}</span><span class="dn">${d.dn}</span>
+    <span class="dc">${d.count} m</span></button>`).join('');
+  $('#hdate').textContent=DAYS[state.day].long;
+}
+
+function ordered(ms){
+  const rank=m=>m.st==='LIVE'?0:m.st==='FT'?1:2;
+  return ms.slice().sort((a,b)=>rank(a)-rank(b));
+}
+function dayLeagues(src){
+  const k=Math.abs(state.day-3)%3;
+  return src.leagues.map(L=>{
+    const ms=L.matches.slice();
+    if(!k||!ms.length)return {name:L.name,matches:ms};
+    const n=k%ms.length;
+    return {name:L.name,matches:ms.slice(n).concat(ms.slice(0,n))};
+  });
+}
+function renderScores(){
+  const iso=DAYS[state.day].iso;
+  const live=BYDATE[iso];
+  const src=state.liveSrc?{leagues:live||[]}:{leagues:dayLeagues(SAMPLE)};
+  if(state.liveSrc&&!(live&&live.length)){
+    list.innerHTML=`<div class="empty">No matches on this date.</div>`;
+    return;
   }
-  function relLabel(i) { return String.fromCharCode(65 + i); }
-  function marksOf(s) {
-    var objEarned = 0, objTotal = 0, writtenTotal = 0, writtenAwarded = 0, writtenCount = 0, markedCount = 0;
-    s.paper.forEach(function (q) {
-      if (q.type === 'mcq') { objTotal += q.marks; if (s.answers[q.id] === q.answer) objEarned += q.marks; }
-      else {
-        writtenCount++; writtenTotal += q.marks;
-        if (s.awarded && typeof s.awarded[q.id] === 'number') { writtenAwarded += s.awarded[q.id]; markedCount++; }
+  list.innerHTML=src.leagues.map(L=>{
+    const ms=ordered(L.matches);
+    const live=ms.some(m=>m.st==='LIVE');
+    return `<div class="lg">${esc(L.name)}${live?'<b class="ldot"></b>':''}</div>`+
+      ms.map(cardHTML).join('');
+  }).join('');
+  arriveCards();
+}
+function renderFixtures(){
+  list.innerHTML=dayLeagues(FIXTURES).map(L=>{
+    const ms=ordered(L.matches);
+    return `<div class="lg">${esc(L.name)}</div>`+ms.map(cardHTML).join('');
+  }).join('');
+  arriveCards();
+}
+function renderTables(){
+  list.innerHTML=TABLES.map(T=>`<div class="lg">${esc(T.name)}</div><div class="tb">
+    <div class="tr"><div>#</div><div>Team</div><div style="text-align:center">P</div>
+      <div style="text-align:center">W</div><div style="text-align:center">D</div>
+      <div style="text-align:center">Form</div><div class="pts">Pts</div></div>
+    ${T.rows.map((r,i)=>`<div class="tr ${i<2?'zone':''}">
+      <div class="n">${i+1}</div>
+      <div class="tm">${badge(r[0])}<span>${esc(r[0])}</span></div>
+      <div style="text-align:center">${r[1]}</div>
+      <div style="text-align:center">${r[2]}</div>
+      <div style="text-align:center">${r[3]}</div>
+      <div class="fm">${(r[8]||'').split('').map(c=>`<i class="${c}"></i>`).join('')}</div>
+      <div class="pts">${r[7]}</div></div>`).join('')}
+  </div>`).join('');
+  arriveRows();
+}
+function arriveCards(){
+  [...list.querySelectorAll('.card')].forEach((c,i)=>{
+    anim(c,[{opacity:0,transform:'translateZ(-150px) rotateX(-34deg) translateY(16px)'},
+            {opacity:1,transform:'none'}],
+      {duration:440,delay:i*55,easing:'cubic-bezier(.2,.95,.2,1)'});
+  });
+}
+function arriveRows(){
+  [...list.querySelectorAll('.tb')].forEach((tb,ti)=>{
+    [...tb.querySelectorAll('.tr')].forEach((r,i)=>{
+      anim(r,[{opacity:0,transform:'translateZ(-120px) rotateX(-46deg)'},{opacity:1,transform:'none'}],
+        {duration:380,delay:ti*80+i*38,easing:'cubic-bezier(.2,.95,.2,1)'});
+    });
+  });
+}
+
+function settle(el,tf,a,ms){
+  setTimeout(()=>{ el.style.transform=tf; try{a.cancel();}catch(e){} },(ms+40)*SPEED);
+}
+const CAM={scores:'translateY(-292px) scale(.78)',fixtures:'translateY(-296px) scale(.76)',
+           tables:'translateY(-290px) scale(.77)'};
+const TILT={scores:'perspective(1900px) rotateX(46deg) rotateZ(-33deg)',
+            fixtures:'perspective(1900px) rotateX(34deg) rotateZ(-43deg)',
+            tables:'perspective(1900px) rotateX(60deg) rotateZ(-20deg)'};
+let curTilt=TILT.scores;
+function tilt(tab){
+  const next=TILT[tab]||TILT.scores;
+  if(next===curTilt)return;
+  const sa=anim(stage,[{transform:curTilt},{transform:next}],
+    {duration:620,easing:'cubic-bezier(.22,.9,.18,1)'});
+  settle(stage,next,sa,620);
+  anim(camera,[{transform:CAM[tab]||CAM.scores}],{duration:620,easing:'cubic-bezier(.22,.9,.18,1)'});
+  curTilt=next;
+}
+
+/* ---------------- transitions ---------------- */
+let onStage=true;
+function goScores(){
+  if(!onStage)return; onStage=false;
+  $('#hint').style.display='none';
+  if(!list.children.length)renderScores();
+  anim(panel,[{transform:'translateY(103%) rotateX(16deg)',opacity:0},
+              {transform:'translateY(0) rotateX(0deg)',opacity:1}],
+    {duration:620,easing:'cubic-bezier(.18,.92,.16,1)'});
+  anim(camera,[{transform:'translateZ(0)'},{transform:CAM.scores}],
+    {duration:700,easing:'cubic-bezier(.18,.92,.16,1)'});
+  anim($('#hint'),[{opacity:1},{opacity:0}],{duration:200});
+}
+
+async function openMatch(id){
+  const m=findMatch(id); if(!m)return;
+  state.open=m; state.stack=[{type:'match',id}]; MTAB='timeline';
+  const card=list.querySelector(`.card[data-mid="${id}"]`);
+  // 1. card lifts toward the viewer
+  if(card){
+    anim(card,[{transform:'none'},
+      {transform:'translateZ(90px) rotateX(6deg) scale(1.02)',
+       boxShadow:'0 30px 70px rgba(255,45,146,.45)'}],
+      {duration:230,easing:'cubic-bezier(.2,.9,.2,1)'});
+  }
+  // 2. the list recedes
+  anim(list,[{opacity:1,transform:'none'},
+             {opacity:.12,transform:'translateZ(-260px) rotateX(7deg)'}],
+    {duration:420,delay:80,easing:EASE});
+  anim(panel,[{transform:'translateY(0)'},{transform:'translateY(26px) scale(.97)'}],
+    {duration:420,delay:80,easing:EASE});
+  // 3. the sheet unfolds from the top edge
+  sheet.innerHTML=viewHTML({type:'match',id});
+  sheet.style.pointerEvents='auto';
+  await wait(120);
+  anim(sheet,[{transform:'rotateX(-76deg) translateY(-8px) scale(.96)',opacity:0},
+              {transform:'rotateX(0deg) translateY(0) scale(1)',opacity:1}],
+    {duration:560,easing:'cubic-bezier(.18,.92,.16,1)'});
+  sheet.scrollTop=0;
+  enterView();
+}
+
+function setMatchTab(t){
+  if(t===MTAB)return; MTAB=t;
+  [...sheet.querySelectorAll('.sg')].forEach(b=>b.classList.toggle('on',b.dataset.mt===t));
+  const top=state.stack[state.stack.length-1]; if(!top)return;
+  const m=findMatch(top.id); if(!m)return;
+  const sec0=sheet.querySelector('#msec');
+  const out=anim(sec0,[{opacity:1,transform:'none'},
+             {opacity:0,transform:'rotateY(-14deg) translateZ(-90px)'}],
+    {duration:150,easing:'ease-in',fill:'forwards'});
+  setTimeout(()=>{
+    const sec=sheet.querySelector('#msec'); if(!sec)return;
+    try{out.cancel();}catch(e){}
+    sec.innerHTML=secHTML(m);
+    anim(sec,[{opacity:0,transform:'rotateY(14deg) translateZ(-90px)'},
+              {opacity:1,transform:'none'}],{duration:320,easing:EASE});
+    [...sec.querySelectorAll('.stat')].forEach((b,i)=>{
+      const f=b.querySelector('.fill');
+      anim(f,[{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:520,delay:i*60,easing:EASE});
+    });
+    [...sec.querySelectorAll('.ev,.pl')].forEach((e,i)=>{
+      anim(e,[{opacity:0,transform:'translateZ(-80px) rotateX(-30deg)'},{opacity:1,transform:'none'}],
+        {duration:340,delay:i*35,easing:EASE});
+    });
+  },160*SPEED);
+}
+
+function pushView(v){
+  state.stack.push(v);
+  if(v.type==='team'&&!LIVE_SQUADS[v.name]){
+    const m=state.open?findMatch(state.open):null;
+    const id=m?(m.home===v.name?m.homeId:m.awayId):null;
+    if(id)fetchSquad(v.name,id).then(()=>{
+      if(state.stack.length&&state.stack[state.stack.length-1].type==='team'&&
+         state.stack[state.stack.length-1].name===v.name){
+        sheet.innerHTML=viewHTML(v); enterView();
       }
     });
-    return { objEarned: objEarned, objTotal: objTotal, writtenTotal: writtenTotal, writtenAwarded: writtenAwarded, writtenCount: writtenCount, markedCount: markedCount, markedAll: markedCount >= writtenCount, totalMarks: objTotal + writtenTotal };
   }
-  function releaseAt(s) {
-    var promise = (s.submittedAt || Date.now()) + (EXAM.resultsWindowHours || 24) * 3600000;
-    return s.releaseNowAt || (s.submittedAt ? promise : promise);
+  const out=anim(sheet,[{transform:'none',opacity:1},
+              {transform:'translateZ(-90px) scale(.98)',opacity:0}],
+    {duration:180,easing:'ease-in',fill:'forwards'});
+  setTimeout(()=>{
+    try{out.cancel();}catch(e){}
+    sheet.innerHTML=viewHTML(v); sheet.scrollTop=0;
+    anim(sheet,[{transform:'translateZ(-90px) scale(.98)',opacity:0},
+                {transform:'none',opacity:1}],{duration:400,easing:EASE});
+    enterView();
+  },190*SPEED);
+}
+
+function back(){
+  if(state.stack.length>1){
+    state.stack.pop();
+    const v=state.stack[state.stack.length-1];
+    sheet.innerHTML=viewHTML(v); sheet.scrollTop=0;
+    anim(sheet,[{transform:'translateZ(-80px) rotateX(7deg)',opacity:0},
+                {transform:'none',opacity:1}],{duration:400,easing:EASE});
+    enterView();
+    return;
   }
-  function view(s) {
-    return {
-      code: s.code, name: s.name, variantLabel: relLabel(s.variant), variant: s.variant,
-      startedAt: s.startedAt, deadline: s.deadline,
-      remainingSeconds: Math.max(0, Math.round((s.deadline - Date.now()) / 1000)),
-      durationMinutes: EXAM.durationMinutes, submittedAt: s.submittedAt || null,
-      answers: s.answers, questions: s.paper.map(function (q) { return { id: q.id, type: q.type, topic: q.topic, text: q.text, options: q.options || null, marks: q.marks }; }),
-      course: EXAM.course, focusLosses: s.focusLosses || 0
-    };
+  closeMatch();
+}
+
+function closeMatch(){
+  if(!state.open)return;
+  state.open=null; state.stack=[];
+  anim(sheet,[{transform:'rotateX(0)',opacity:1},
+              {transform:'rotateX(-76deg) translateY(-8px) scale(.96)',opacity:0}],
+    {duration:420,easing:'cubic-bezier(.5,0,.75,.4)'});
+  setTimeout(()=>{ sheet.innerHTML=''; sheet.style.pointerEvents='none'; },430*SPEED);
+  anim(list,[{opacity:.12,transform:'translateZ(-260px) rotateX(7deg)'},
+             {opacity:1,transform:'none'}],{duration:520,delay:120,easing:EASE});
+  anim(panel,[{transform:'translateY(26px) scale(.97)'},{transform:'translateY(0) scale(1)'}],
+    {duration:520,delay:120,easing:EASE});
+}
+
+function matchHTML(id){
+  const m=findMatch(id); if(!m)return '';
+  const live=m.st==='LIVE';
+  const sc=v=>v==null?'–':v;
+  return `
+  <div class="grab"></div>
+  <div class="mtop">
+    <button class="back" id="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <div class="mlg">${esc(leagueOf(m.id))}</div>
+  </div>
+  <div class="sb">
+    <button class="sbt" data-team="${esc(m.home)}">${badge(m.home)}<div class="nm">${esc(m.home)}</div></button>
+    <div class="scores">
+      <span class="flip" data-f="h"><span>${sc(m.hs)}</span></span>
+      <span class="sep">:</span>
+      <span class="flip" data-f="a"><span>${sc(m.as)}</span></span>
+    </div>
+    <button class="sbt" data-team="${esc(m.away)}">${badge(m.away)}<div class="nm">${esc(m.away)}</div></button>
+  </div>
+  <div class="mstat">${live?`Live · ${m.min}'`:(m.st==='FT'?'Full time':(m.ko||'Kick-off')+' · Not started')} · ${esc(m.venue||'')}</div>
+  <div class="mmini"><div class="stage" id="mini"></div></div>
+  <div class="seg" id="mseg">
+    <button class="sg ${MTAB==='timeline'?'on':''}" data-mt="timeline">TIMELINE</button>
+    <button class="sg ${MTAB==='stats'?'on':''}" data-mt="stats">STATS</button>
+    <button class="sg ${MTAB==='lineups'?'on':''}" data-mt="lineups">LINEUPS</button>
+  </div>
+  <div class="msec" id="msec">${secHTML(m)}</div>`;
+}
+
+let MTAB='timeline';
+function secHTML(m){
+  if(MTAB==='stats'){
+    const [pos,sh,ot,cor]=m.stats||[[50,50],[0,0],[0,0],[0,0]];
+    const bars=[['Possession',pos[0],pos[1],'%'],['Shots',sh[0],sh[1],''],
+                ['On target',ot[0],ot[1],''],['Corners',cor[0],cor[1],'']];
+    return `<div class="sec"><div class="sech">Match stats</div><div class="bars">
+      ${bars.map(([n,a,b,u])=>`<div class="stat">
+        <div class="stl"><span>${a}${u}</span><span>${n}</span><span>${b}${u}</span></div>
+        <div class="track"><div class="fill" style="width:${a}%"></div></div></div>`).join('')}</div></div>`;
   }
-  function apply(sess, answers) {
-    var by = {}; sess.paper.forEach(function (q) { by[q.id] = q; });
-    Object.keys(answers || {}).forEach(function (k) {
-      var q = by[k]; if (!q) return;
-      if (q.type === 'mcq') { if (typeof answers[k] === 'number' && answers[k] >= 0 && answers[k] < q.options.length) sess.answers[k] = answers[k]; }
-      else if (typeof answers[k] === 'string') sess.answers[k] = answers[k].slice(0, 6000);
+  if(MTAB==='lineups'){
+    const h=lineup(m.home), a=lineup(m.away);
+    if(!h||!a) return `<div class="empty">Line-ups are confirmed one hour before kick-off.</div>`;
+    const col=(t,l)=>`<div class="luc"><div class="luh"><span>${esc(t)}</span><span>4-2-3-1</span></div>
+      ${l.map(p=>`<button class="pl" data-player="${esc(p.name)}" data-team="${esc(t)}"
+        data-num="${p.i}"><span class="nu">${p.i}</span>
+        <span class="pn">${esc(p.name)}</span><span class="po">${p.pos}</span></button>`).join('')}</div>`;
+    return `<div class="sec"><div class="sech">Line-ups</div>
+      <div class="lu">${col(m.home,h)}${col(m.away,a)}</div></div>`;
+  }
+  return `<div class="sec"><div class="sech">Timeline</div><div class="tl">
+    ${(m.tl||[]).map(([min,kind,team,who])=>`<div class="ev ${kind==='Yellow'||kind==='Sub'?'cy':''}">
+      <div class="min">${min}'</div><div class="ic"></div><div>${esc(kind)}</div>
+      <div class="who">${esc(who)}</div></div>`).join('')}
+    </div></div>`;
+}
+
+function teamHTML(name){
+  const sq0=squadOf(name);
+  const real=!!(sq0&&sq0.src==='feed');
+  const fx=real?null:findTeamNext(name);
+  const form=real?null:formFor(name);
+  const sq=sq0?sq0.list:null;
+  const demo=real?'':'<span class="tag demo">Demo</span>';
+  return `
+  <div class="grab"></div>
+  <div class="mtop">
+    <button class="back" id="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <div class="mlg">Team</div>
+  </div>
+  <div class="thd">${badge(name)}<div><h1>${esc(name)}${demo}</h1>
+    <div class="sub">${fx?`Next · ${esc(fx.ko||'')} vs ${esc(fx.home===name?fx.away:fx.home)}`:'No fixture scheduled'}</div>
+    ${form?`<div class="form5">${form.split('').map(c=>`<i class="${c}">${c}</i>`).join('')}</div>`:''}</div></div>
+  ${sq?`<div class="sec"><div class="sech">Squad</div><div class="luc">
+    ${sq.map((p,ix)=>`<button class="pl" data-player="${esc(p.name)}" data-team="${esc(name)}"
+      data-num="${esc(p.num||ix+1)}"><span class="nu">${esc(p.num||ix+1)}</span><span class="pn">${esc(p.name)}</span>
+      <span class="po">${p.pos}</span></button>`).join('')}</div></div>`
+   :`<div class="empty">Squad list is not available for this team yet.</div>`}`;
+}
+
+function playerHTML(team,name,num){
+  const st=playerStats(name,team);
+  const pos=(lineup(team)||[]).find(p=>p.name===name);
+  return `
+  <div class="grab"></div>
+  <div class="mtop">
+    <button class="back" id="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <div class="mlg">Player</div>
+  </div>
+  <div class="phd"><div class="num">${num}</div><h1>${esc(name)}<span class="tag demo">Demo</span></h1>
+    <div class="sub">${esc(team)} · ${pos?pos.pos:'Squad'} · generated stats</div></div>
+  <div class="grid2">
+    <div class="kpi"><div class="k">Appearances</div><div class="v">${st.apps}</div></div>
+    <div class="kpi"><div class="k">Goals</div><div class="v">${st.goals}</div></div>
+    <div class="kpi"><div class="k">Assists</div><div class="v">${st.assists}</div></div>
+    <div class="kpi"><div class="k">Rating</div><div class="v">${st.rating}<small>/10</small></div></div>
+    <div class="kpi"><div class="k">Minutes</div><div class="v">${st.mins}</div></div>
+    <div class="kpi"><div class="k">Yellow cards</div><div class="v">${st.yellow}</div></div>
+  </div>`;
+}
+
+function findTeamNext(name){
+  for(const L of FIXTURES.leagues){
+    const m=L.matches.find(x=>x.home===name||x.away===name);
+    if(m)return m;
+  }
+  return null;
+}
+function formFor(name){
+  let h=0; for(const c of name)h=(h*31+c.charCodeAt(0))%997;
+  const out=[];
+  for(let i=0;i<5;i++){const v=(h>>(i*2))%3; out.push(v===0?'W':v===1?'D':'L');}
+  return out.join('');
+}
+
+function viewHTML(v){
+  if(v.type==='team')return teamHTML(v.name);
+  if(v.type==='player')return playerHTML(v.team,v.name,v.num);
+  return matchHTML(v.id);
+}
+
+function enterView(){
+  const mini=sheet.querySelector('#mini');
+  if(mini&&!mini.dataset.built){
+    mini.innerHTML='<div class="slab"></div>';
+    buildPitch(mini.querySelector('.slab'));
+    mini.dataset.built='1';
+  }
+  const sb=sheet.querySelector('.sb');
+  if(sb)anim(sb,[{opacity:0},{opacity:1}],{duration:420,delay:100,easing:EASE});
+  const mm=sheet.querySelector('.mmini');
+  if(mm)anim(mm,[{opacity:0,transform:'translateZ(-120px) rotateX(24deg)'},{opacity:1,transform:'none'}],
+    {duration:620,delay:80,easing:EASE});
+  [...sheet.querySelectorAll('.stat')].forEach((b,i)=>{
+    const f=b.querySelector('.fill');
+    anim(f,[{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:560,delay:200+i*60,easing:EASE});
+  });
+  const items=sheet.querySelectorAll('.ev,.pl,.kpi,.thd,.phd');
+  items.forEach((e,i)=>{
+    anim(e,[{opacity:0,transform:'translateZ(-90px) rotateX(-34deg)'},{opacity:1,transform:'none'}],
+      {duration:380,delay:160+i*40,easing:EASE});
+  });
+}
+
+function leagueOf(id){
+  for(const L of SAMPLE.leagues) if(L.matches.some(m=>m.id===id)) return L.name;
+  for(const L of FIXTURES.leagues) if(L.matches.some(m=>m.id===id)) return L.name;
+  return '';
+}
+function findMatch(id){
+  for(const L of SAMPLE.leagues){const m=L.matches.find(x=>x.id===id); if(m)return m;}
+  for(const L of FIXTURES.leagues){const m=L.matches.find(x=>x.id===id); if(m)return m;}
+  return null;
+}
+
+
+/* ---------------- squads ---------------- */
+const SQUADS={
+ 'Al Ahly':['Mohamed El Shenawy','Mohamed Hany','Yasser Ibrahim','Rami Rabia','Ali Maaloul',
+   'Marwan Attia','Emam Ashour','Mohamed Afsha','Hussein El Shahat','Percy Tau','Wessam Abou Ali'],
+ 'Zamalek':['Mohamed Awad','Omar Gaber','Mahmoud El Wensh','Mohamed Abdel Ghani','Ahmed Fatouh',
+   'Nabil Emad','Mohamed Shehata','Zizo','Nasser Maher','Seif El Jaziri','Ahmed Sayed'],
+ 'Pyramids':['Ahmed El Shenawy','Mohamed Hamdy','Ali Gabr','Ahmed Samy','Karim Hafez',
+   'Blati Toure','Mohamed El Chibi','Ramadan Sobhi','Mostafa Fathi','Fiston Mayele','Marwan Hamdy'],
+ 'Man City':['Ederson','Kyle Walker','Ruben Dias','Josko Gvardiol','Nathan Ake','Rodri',
+   'Bernardo Silva','Phil Foden','Kevin De Bruyne','Jeremy Doku','Erling Haaland'],
+ 'Arsenal':['David Raya','Ben White','William Saliba','Gabriel','Jurrien Timber','Declan Rice',
+   'Martin Odegaard','Kai Havertz','Bukayo Saka','Leandro Trossard','Gabriel Jesus'],
+ 'Liverpool':['Alisson','Trent Alexander-Arnold','Virgil van Dijk','Ibrahima Konate','Andy Robertson',
+   'Ryan Gravenberch','Alexis Mac Allister','Dominik Szoboszlai','Mohamed Salah','Luis Diaz','Cody Gakpo'],
+ 'Chelsea':['Robert Sanchez','Reece James','Wesley Fofana','Levi Colwill','Marc Cucurella',
+   'Moises Caicedo','Enzo Fernandez','Cole Palmer','Noni Madueke','Pedro Neto','Nicolas Jackson'],
+ 'Real Madrid':['Thibaut Courtois','Dani Carvajal','Antonio Rudiger','Eder Militao','Ferland Mendy',
+   'Aurelien Tchouameni','Federico Valverde','Jude Bellingham','Rodrygo','Vinicius Jr','Kylian Mbappe'],
+ 'Barcelona':['Marc-Andre ter Stegen','Jules Kounde','Ronald Araujo','Pau Cubarsi','Alejandro Balde',
+   'Frenkie de Jong','Pedri','Gavi','Lamine Yamal','Raphinha','Robert Lewandowski']
+};
+const POS=['GK','RB','CB','CB','LB','DM','CM','AM','RW','LW','ST'];
+const LIVE_SQUADS={};          // squads that came from the feed, by team name
+async function fetchSquad(name,id){
+  if(LIVE_SQUADS[name])return LIVE_SQUADS[name];
+  if(!id)return null;
+  try{
+    const r=await fetch(`https://www.thesportsdb.com/api/v1/json/123/lookup_all_players.php?id=${id}`,{cache:'no-store'});
+    const j=await r.json();
+    const arr=(j.player||[]).filter(p=>p.strPlayer)
+      .map(p=>({name:p.strPlayer,num:p.strNumber||'',pos:(p.strPosition||'SQD').slice(0,3).toUpperCase()}));
+    if(arr.length){LIVE_SQUADS[name]=arr;return arr;}
+  }catch(e){}
+  return null;
+}
+function squadOf(team){
+  if(LIVE_SQUADS[team])return {list:LIVE_SQUADS[team],src:'feed'};
+  const sq=SQUADS[team];
+  if(!sq)return null;
+  return {list:sq.map((n,i)=>({i:i+1,name:n,pos:POS[i]||'MF'})),src:'sample'};
+}
+function lineup(team){
+  const sq=squadOf(team);
+  if(!sq)return null;
+  return sq.list.map((p,i)=>({n:p.name,i:p.num||(i+1),name:p.name,pos:p.pos}));
+}
+function playerStats(name,team){
+  let h=0; for(const c of name+team)h=(h*31+c.charCodeAt(0))%997;
+  return {apps:14+h%12,goals:(h>>3)%11,assists:(h>>5)%8,mins:900+h%420,
+          yellow:(h>>7)%5,rating:(6.4+((h>>2)%26)/10).toFixed(1)};
+}
+
+/* ---------------- score flip ---------------- */
+function flip(el,to){
+  const inner=el.querySelector('span')||el;
+  const up=inner.animate([{transform:'rotateX(0deg)',opacity:1},
+                          {transform:'rotateX(-92deg)',opacity:.2}],
+    {duration:150*SPEED,easing:'cubic-bezier(.5,0,.9,.4)',fill:'forwards'});
+  up.finished.then(()=>{
+    inner.textContent=to;
+    const dn=inner.animate([{transform:'rotateX(92deg)',opacity:.2},
+                            {transform:'rotateX(0deg)',opacity:1}],
+      {duration:190*SPEED,easing:'cubic-bezier(.2,1.3,.4,1)',fill:'forwards'});
+  });
+}
+function scoreGoal(mid,side,val){
+  const card=list.querySelector(`.card[data-mid="${mid}"] [data-s="${side}"] .flip span`);
+  if(card) flip(card.parentElement,val);
+  if(state.open&&state.open.id===mid){
+    const f=sheet.querySelector(`[data-f="${side}"] span`);
+    if(f) flip(f.parentElement,val);
+  }
+  const fl=$('#flash');
+  anim(fl,[{opacity:0,transform:'scale(.6)'},{opacity:.9,transform:'scale(1.05)'},{opacity:0,transform:'scale(1.25)'}],
+    {duration:900,easing:'ease-out'});
+
+}
+
+/* ---------------- tabs ---------------- */
+function swapList(fn){
+  const out=anim(list,[{opacity:1,transform:'none'},
+    {opacity:0,transform:'rotateY(-16deg) translateZ(-110px)'}],
+    {duration:160,easing:'cubic-bezier(.5,0,.9,.4)',fill:'forwards'});
+  setTimeout(()=>{
+    try{out.cancel();}catch(e){}
+    fn();
+    anim(list,[{opacity:0,transform:'rotateY(16deg) translateZ(-110px)'},
+               {opacity:1,transform:'none'}],{duration:320,easing:EASE});
+  },170*SPEED);
+}
+
+function switchTab(t){
+  if(t===state.tab)return;
+  state.tab=t;
+  [...document.querySelectorAll('.tab')].forEach(b=>b.classList.toggle('on',b.dataset.tab===t));
+  tilt(t);
+  const btn=document.querySelector(`.tab[data-tab="${t}"]`);
+  anim(btn,[{transform:'translateZ(0) scale(1)'},
+            {transform:'translateZ(-14px) scale(.94)'},
+            {transform:'translateZ(0) scale(1)'}],{duration:340,easing:EASE});
+  swapList(()=>{
+    if(t==='scores')renderScores(); else if(t==='fixtures')renderFixtures(); else renderTables();
+  });
+}
+
+function setDay(i){
+  if(i===state.day)return;
+  state.day=i;
+  [...document.querySelectorAll('.d')].forEach((b,k)=>b.classList.toggle('on',k===i));
+  const chip=document.querySelectorAll('.d')[i];
+  if(chip)anim(chip,[{transform:'translateZ(0) scale(1)'},
+                     {transform:'translateZ(12px) scale(1.07)'},
+                     {transform:'translateZ(0) scale(1)'}],{duration:360,easing:EASE});
+  $('#hdate').textContent=DAYS[i].long;
+  const iso=DAYS[i].iso;
+  const paint=()=>{ if(state.tab==='tables')renderTables();
+                    else if(state.tab==='fixtures')renderFixtures(); else renderScores(); };
+  if(state.liveSrc&&!BYDATE[iso]){
+    list.style.opacity='.3';
+    fetchDate(iso).then(()=>{list.style.opacity='';swapList(paint);})
+                  .catch(()=>{list.style.opacity='';swapList(paint);});
+  }else swapList(paint);
+}
+
+/* ---------------- input ---------------- */
+$('#app').addEventListener('click',e=>{
+  const chip=e.target.closest('.d');
+  if(chip){setDay(+chip.dataset.d);return;}
+  const tab=e.target.closest('.tab');
+  if(tab){switchTab(tab.dataset.tab);return;}
+  if(e.target.closest('#back')){back();return;}
+  const mt=e.target.closest('.sg');
+  if(mt){setMatchTab(mt.dataset.mt);return;}
+  const pl=e.target.closest('[data-player]');
+  if(pl){pushView({type:'player',team:pl.dataset.team,name:pl.dataset.player,num:pl.dataset.num});return;}
+  const tm=e.target.closest('[data-team]');
+  if(tm){pushView({type:'team',name:tm.dataset.team});return;}
+  const card=e.target.closest('.card');
+  if(card){openMatch(card.dataset.mid);return;}
+  if(onStage){goScores();return;}
+});
+
+/* ---------------- live feed ---------------- */
+const BYDATE={};
+function mapEvent(e){
+  const live=e.intHomeScore!=null&&e.intAwayScore!=null&&e.strStatus!=='Match Finished';
+  return {id:'s'+e.idEvent,home:e.strHomeTeam,away:e.strAwayTeam,
+    homeId:e.idHomeTeam,awayId:e.idAwayTeam,
+    hs:e.intHomeScore==null?null:+e.intHomeScore,
+    as:e.intAwayScore==null?null:+e.intAwayScore,
+    st:e.strStatus==='Match Finished'?'FT':(live?'LIVE':'NS'),
+    min:null,venue:e.strVenue||'',stats:[[50,50],[0,0],[0,0],[0,0]],tl:[]};
+}
+async function fetchDate(iso){
+  if(BYDATE[iso])return BYDATE[iso];
+  const r=await fetch(`https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=${iso}&s=Soccer`,{cache:'no-store'});
+  const j=await r.json();
+  const byL={};
+  for(const e of (j.events||[])){
+    if(!e.strLeague)continue;
+    (byL[e.strLeague]=byL[e.strLeague]||[]).push(e);
+  }
+  const leagues=Object.entries(byL).map(([name,evs])=>({name,matches:evs.map(mapEvent)}))
+    .sort((a,b)=>b.matches.length-a.matches.length);
+  BYDATE[iso]=leagues;
+  const day=DAYS.find(x=>x.iso===iso);
+  if(day){day.count=leagues.reduce((n,L)=>n+L.matches.length,0);renderDates();}
+  return leagues;
+}
+async function loadLive(){
+  try{
+    const iso=DAYS[state.day].iso;
+    await fetchDate(iso);
+    state.liveSrc=true;
+    const tag=$('#srctag');
+    tag.textContent='LIVE';tag.style.borderColor='rgba(37,230,255,.5)';tag.style.color='#8fe9ff';
+    if(state.tab==='scores'&&!state.open)renderScores();
+  }catch(err){ /* keep sample data */ }
+}
+
+/* ---------------- poses (motion stills) ---------------- */
+const R0=()=>{document.getAnimations().forEach(a=>{try{a.finish()}catch(e){}});
+  T0=performance.now(); TRACKED.length=0;};
+const Q=new URLSearchParams(location.search);
+const pose=Q.get('pose');
+const PT=+(Q.get('t')||0);
+function freeze(t){
+  setTimeout(()=>{
+    const seen=new Set();
+    for(const {a,at} of TRACKED){
+      seen.add(a);
+      try{a.pause(); a.currentTime=Math.max(0,t-at);}catch(e){}
+    }
+    document.getAnimations().forEach(a=>{
+      if(seen.has(a))return;
+      try{a.pause(); a.currentTime=Math.max(a.currentTime||0,t);}catch(e){}
     });
+  },t+40);
+}
+function setFinal(el,props){ Object.assign(el.style,props); }
+
+async function runPose(){
+  if(!pose)return;
+  const [name,ts]=pose.split('@');
+  const t=+(ts||PT||0);
+  if(name==='enter'){ freeze(t); return; }
+  if(name==='teamreal'){
+    await loadLive();
+    const iso=DAYS[state.day].iso, L=BYDATE[iso]||[];
+    const m=(L[0]&&L[0].matches[0])||null;
+    if(!m){ freeze(t); return; }
+    renderScores(); await wait(140); R0();
+    await openMatch(m.id); await wait(950); R0();
+    await fetchSquad(m.home,m.homeId);
+    pushView({type:'team',name:m.home}); await wait(760); R0();
+    freeze(t); return;
   }
-  function _api(path, body) {
-    var d = dbRead();
-    var u = path.split('?'), p = u[0], qs = new URLSearchParams(u[1] || '');
-    var out = { __status: 200 };
-
-    if (p === '/api/start') {
-      var code = norm(body.code), entry = d.roster[code];
-      if (!entry) return Promise.resolve({ __status: 404, error: 'That code is not on the class list. Check it with your instructor.' });
-      var ex = d.sessions[code];
-      if (ex && ex.submittedAt) return Promise.resolve({ __status: 409, submitted: true, code: code, name: entry.name, releaseAt: releaseAt(ex) });
-      if (ex) return Promise.resolve(view(ex));
-      var made = paperFor(code);
-      d.sessions[code] = {
-        code: code, name: entry.name, variant: made.variant, paper: made.questions, answers: {}, awarded: {},
-        startedAt: Date.now(), deadline: Date.now() + EXAM.durationMinutes * 60000, submittedAt: null, focusLosses: 0
-      };
-      dbWrite(d);
-      return Promise.resolve(view(d.sessions[code]));
-    }
-
-    if (p === '/api/session') {
-      var s = d.sessions[norm(qs.get('code'))];
-      return Promise.resolve(s ? view(s) : { __status: 404, error: 'Session not found.' });
-    }
-
-    if (p === '/api/answer') {
-      var sa = d.sessions[norm(body.code)];
-      if (!sa) return Promise.resolve({ __status: 404, error: 'Session not found.' });
-      if (sa.submittedAt) return Promise.resolve({ __status: 409, error: 'This exam is already submitted.' });
-      apply(sa, body.answers); dbWrite(d);
-      return Promise.resolve({ ok: true, savedAt: Date.now(), answered: Object.keys(sa.answers).length });
-    }
-
-    if (p === '/api/focus') {
-      var sf = d.sessions[norm(body.code)];
-      if (sf && !sf.submittedAt) { sf.focusLosses = (sf.focusLosses || 0) + 1; dbWrite(d); }
-      return Promise.resolve({ ok: true });
-    }
-
-    if (p === '/api/submit') {
-      var ss = d.sessions[norm(body.code)];
-      if (!ss) return Promise.resolve({ __status: 404, error: 'Session not found.' });
-      if (ss.submittedAt) return Promise.resolve({ ok: true, alreadySubmitted: true, submittedAt: ss.submittedAt, releaseAt: releaseAt(ss) });
-      apply(ss, body.answers);
-      ss.submittedAt = Math.min(Date.now(), ss.deadline);
-      dbWrite(d);
-      return Promise.resolve({ ok: true, submittedAt: ss.submittedAt, releaseAt: releaseAt(ss) });
-    }
-
-    if (p === '/api/results') {
-      var sr = d.sessions[norm(qs.get('code'))];
-      if (!sr) return Promise.resolve({ __status: 404, error: 'Session not found.' });
-      if (!sr.submittedAt) return Promise.resolve({ __status: 409, error: 'Not submitted yet.' });
-      var rel = releaseAt(sr);
-      if (Date.now() < rel) return Promise.resolve({ pending: true, releaseAt: rel, submittedAt: sr.submittedAt, name: sr.name });
-      return Promise.resolve({
-        pending: false, releaseAt: rel, submittedAt: sr.submittedAt, name: sr.name, marks: marksOf(sr),
-        review: sr.paper.map(function (q) {
-          return {
-            id: q.id, type: q.type, topic: q.topic, text: q.text, options: q.options || null, marks: q.marks,
-            correct: q.type === 'mcq' ? q.answer : null,
-            given: sr.answers[q.id] === undefined ? null : sr.answers[q.id],
-            awarded: q.type === 'mcq' ? (sr.answers[q.id] === q.answer ? q.marks : 0) : (sr.awarded && typeof sr.awarded[q.id] === 'number' ? sr.awarded[q.id] : null)
-          };
-        })
-      });
-    }
-
-    if (p === '/api/admin/roster') {
-      return Promise.resolve({ roster: Object.keys(d.roster).map(function (c) { return { code: c, name: d.roster[c].name, started: !!d.sessions[c], submitted: !!(d.sessions[c] && d.sessions[c].submittedAt) }; }) });
-    }
-
-    if (p === '/api/admin/codes') {
-      var created = (body.names || []).map(function (n) { return String(n).trim(); }).filter(Boolean).map(function (name) {
-        var found = Object.keys(d.roster).filter(function (c) { return d.roster[c].name.toLowerCase() === name.toLowerCase(); })[0];
-        if (found) return { code: found, name: name, existed: true };
-        var c = 'SM-' + rnd(4) + '-' + rnd(4);
-        while (d.roster[c]) c = 'SM-' + rnd(4) + '-' + rnd(4);
-        d.roster[c] = { name: name, createdAt: Date.now() };
-        return { code: c, name: name, existed: false };
-      });
-      dbWrite(d);
-      return Promise.resolve({ created: created });
-    }
-
-    if (p === '/api/admin/results') {
-      var rows = Object.keys(d.roster).map(function (code) {
-        var x = d.sessions[code], e = d.roster[code];
-        if (!x) return { code: code, name: e.name, variant: '—', objective: '—', written: '—', writtenAwarded: 0, writtenTotal: 0, submittedAt: null, focusLosses: 0, state: 'not started' };
-        var m = marksOf(x), rl = x.submittedAt ? releaseAt(x) : null, released = rl ? Date.now() >= rl : false;
-        return {
-          code: code, name: x.name, variant: relLabel(x.variant),
-          objective: x.submittedAt ? (released ? m.objEarned + '/' + m.objTotal : 'held') : 'in progress',
-          written: x.submittedAt ? (m.writtenCount ? (m.markedAll ? 'marked' : 'to mark') : 'none') : '—',
-          writtenAwarded: m.writtenAwarded, writtenTotal: m.writtenTotal,
-          submittedAt: x.submittedAt, focusLosses: x.focusLosses || 0,
-          state: !x.submittedAt ? 'in progress' : (released ? 'released' : 'submitted')
-        };
-      }).sort(function (a, b) { return (b.submittedAt || 0) - (a.submittedAt || 0); });
-      return Promise.resolve({ rows: rows, releaseNowAt: d.releaseNowAt, windowHours: EXAM.resultsWindowHours || 24 });
-    }
-
-    if (p === '/api/admin/paper') {
-      var xp = d.sessions[norm(qs.get('code'))];
-      if (!xp) return Promise.resolve({ __status: 404, error: 'That student has not started.' });
-      return Promise.resolve({
-        name: xp.name, code: xp.code, variant: relLabel(xp.variant), marks: marksOf(xp),
-        written: xp.paper.filter(function (q) { return q.type !== 'mcq'; }).map(function (q) {
-          return { id: q.id, text: q.text, marks: q.marks, answer: xp.answers[q.id] || '', awarded: xp.awarded && typeof xp.awarded[q.id] === 'number' ? xp.awarded[q.id] : null };
-        })
-      });
-    }
-
-    if (p === '/api/admin/mark') {
-      var xm = d.sessions[norm(body.code)];
-      if (!xm) return Promise.resolve({ __status: 404, error: 'Session not found.' });
-      xm.awarded = xm.awarded || {};
-      xm.paper.forEach(function (q) {
-        if (q.type === 'mcq') return;
-        var v = body.marks && body.marks[q.id];
-        if (typeof v === 'number' && v >= 0 && v <= q.marks) xm.awarded[q.id] = v;
-      });
-      dbWrite(d);
-      return Promise.resolve({ ok: true, marks: marksOf(xm) });
-    }
-
-    if (p === '/api/admin/release') {
-      d.releaseNowAt = Date.now();
-      Object.keys(d.sessions).forEach(function (c) { if (d.sessions[c].submittedAt) d.sessions[c].releaseNowAt = d.releaseNowAt; });
-      dbWrite(d);
-      return Promise.resolve({ ok: true, releaseNowAt: d.releaseNowAt });
-    }
-
-    return Promise.resolve({ __status: 404, error: 'Unknown endpoint.' });
+  T0=performance.now(); TRACKED.length=0;
+  SPEED=0.0001;
+  if(name==='dive'){
+    SPEED=1; T0=performance.now(); TRACKED.length=0; goScores(); freeze(t); return;
   }
-
-  function api(path, body) {
-    return _api(path, body).then(function (r) { if (r && !r.__status) r.__status = 200; return r; });
+  // jump to scores instantly, then run the requested interaction at real speed
+  goScores(); await wait(1);
+  document.getAnimations().forEach(a=>{try{a.finish()}catch(e){}});
+  SPEED=1; T0=performance.now(); TRACKED.length=0;
+  if(name==='scores'){ renderScores(); freeze(t); return; }
+  if(name==='open'){ openMatch('e1'); freeze(t); return; }
+  const R=()=>{document.getAnimations().forEach(a=>{try{a.finish()}catch(e){}});
+              T0=performance.now(); TRACKED.length=0;};
+  if(name==='match'){
+    openMatch('e1'); await wait(900); R();
+    freeze(t); return;
   }
-  function fmtClock(sec) {
-    sec = Math.max(0, Math.floor(sec));
-    var h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
-    return h + ':' + String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+  if(name==='tab'){ switchTab('tables'); freeze(t); return; }
+  if(name==='fixtures'){ switchTab('fixtures'); freeze(t); return; }
+  if(name==='lineups'){ openMatch('e1'); await wait(900); R();
+    setMatchTab('lineups'); freeze(t); return; }
+  if(name==='stats'){ openMatch('e1'); await wait(900); R();
+    setMatchTab('stats'); freeze(t); return; }
+  if(name==='team'){ openMatch('e1'); await wait(900); R();
+    pushView({type:'team',name:'Al Ahly'}); freeze(t); return; }
+  if(name==='player'){ openMatch('e1'); await wait(900); R();
+    pushView({type:'team',name:'Al Ahly'}); await wait(700); R();
+    pushView({type:'player',team:'Al Ahly',name:'Emam Ashour',num:'7'}); freeze(t); return; }
+  if(name==='goal'){
+    openMatch('e1'); await wait(900); R();
+    scoreGoal('e1','a',2); freeze(t); return;
   }
-  function fmtWhen(ms) {
-    var d = new Date(ms);
-    return d.toLocaleString(undefined, { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+}
+
+/* ---------------- boot ---------------- */
+function boot(){
+  renderDates();
+  if(pose){ if(pose.indexOf('enter')===0)entrance(); runPose(); return; }
+  if(reduce){
+    // no motion: land directly on the scores view
+    entrance(); document.getAnimations().forEach(a=>{try{a.finish()}catch(e){}});
+    goScores(); document.getAnimations().forEach(a=>{try{a.finish()}catch(e){}});
+    return;
   }
-  function fmtLeft(ms) {
-    var s = Math.max(0, Math.round((ms - Date.now()) / 1000));
-    var h = Math.floor(s / 3600), m = Math.round((s % 3600) / 60);
-    return h > 0 ? h + 'h ' + m + 'm' : m + 'm';
-  }
-  function codeFromUrl() {
-    var t = new URLSearchParams(location.search).get('code');
-    if (t) { try { localStorage.setItem('exam_code', t); } catch (e) {} return t.toUpperCase(); }
-    try { return (localStorage.getItem('exam_code') || '').toUpperCase() || null; } catch (e) { return null; }
-  }
-  function fmtCode(v) {
-    var raw = String(v || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 10);
-    var out = raw.slice(0, 2);
-    if (raw.length > 2) out += '-' + raw.slice(2, 6);
-    if (raw.length > 6) out += '-' + raw.slice(6, 10);
-    return out;
-  }
-
-  /* ================= entry ================= */
-  function viewEntry() {
-    app.innerHTML = '';
-    var v = el('<div class="wrap">' +
-      '<div class="row" style="justify-content:space-between"><span class="chip">BSDM501</span><span class="chip">Winter 2026</span></div>' +
-      '<h1>Social Media<br>Management</h1>' +
-      '<p class="lead">Enter the code your instructor gave you. It opens your own paper, and later it opens your own result.</p>' +
-      '<div class="meta">' +
-        '<span class="chip">3 hours</span><span class="chip">20 questions</span>' +
-        '<span class="chip">18 auto-marked</span><span class="chip">2 marked by your instructor</span>' +
-        '<span class="chip accent">Results within 24 hours</span>' +
-      '</div>' +
-      '<div class="card stack">' +
-        '<div id="err"></div>' +
-        '<label class="field" style="margin-bottom:4px"><span>Your access code</span>' +
-          '<input type="text" id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" class="mono" style="letter-spacing:.12em;font-size:20px;text-align:center" placeholder="SM-XXXX-XXXX"></label>' +
-        '<button class="btn-primary" id="go">Begin exam</button>' +
-        '<p class="note" style="margin:0">The 3-hour timer starts the moment you begin. One attempt per code, and every student gets a different paper. Lost your code? Ask your instructor: they can read it off their list.</p>' +
-      '</div>' +
-      '<p class="note" style="text-align:center;margin-top:18px">Already sat the exam? Enter the same code to see your result.</p>' +
-      '</div>');
-
-    var inp = v.querySelector('#code');
-    inp.addEventListener('input', function () { var p = inp.selectionStart; inp.value = fmtCode(inp.value); inp.setSelectionRange(p, p); });
-
-    var go = function () {
-      var code = fmtCode(inp.value);
-      var err = v.querySelector('#err');
-      if (code.length < 10) { err.innerHTML = '<div class="err">Enter the full code, for example SM-4F2K-9QX7.</div>'; return; }
-      var btn = v.querySelector('#go'); btn.disabled = true; btn.textContent = 'Checking…';
-      api('/api/start', { code: code }).then(function (j) {
-        try { localStorage.setItem('exam_code', code); } catch (e) {}
-        if (j.__status === 200) { location.hash = 'exam'; return viewExam(j); }
-        if (j.__status === 409 && j.submitted) {
-          return api('/api/results?code=' + encodeURIComponent(code)).then(function (r) {
-            if (r.pending) return showSubmitted({ code: code, name: j.name, submittedAt: r.submittedAt, variantLabel: '—' }, r);
-            location.hash = 'results';
-            viewResults(r, { code: code, name: r.name, variantLabel: '—' });
-          });
-        }
-        btn.disabled = false; btn.textContent = 'Begin exam';
-        err.innerHTML = '<div class="err">' + esc(j.error || 'Could not start.') + '</div>';
-      });
-    };
-    v.querySelector('#go').addEventListener('click', go);
-    inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') go(); });
-    app.appendChild(v);
-    if (window.__PREVIEW__) {
-      var box = el('<div class="card stack" style="margin-top:16px;border-style:dashed"><div class="row spread"><span class="chip">Preview build</span><span class="note">no server</span></div>' +
-        '<p class="note" style="margin:0">This copy runs entirely in the browser so you can try it from a GitHub Pages link. The class list, the papers and the marks stay on this device. Tap a sample code to sit that paper.</p>' +
-        '<div class="row" id="demoCodes" style="gap:8px;flex-wrap:wrap"></div></div>');
-      app.appendChild(box);
-      api('/api/admin/roster').then(function (r) {
-        var wrap = box.querySelector('#demoCodes');
-        (r.roster || []).slice(0, 3).forEach(function (s) {
-          var b = el('<button class="btn-ghost btn-sm mono" style="letter-spacing:.08em">' + s.code + '</button>');
-          b.addEventListener('click', function () { inp.value = s.code; go(); });
-          wrap.appendChild(b);
-        });
-      });
-    }
-  }
-
-  /* ================= exam ================= */
-  function viewExam(session) {
-    state.session = session;
-    state.answers = Object.assign({}, session.answers || {});
-    state.idx = 0;
-    var qs = session.questions;
-    var writtenCount = qs.filter(function (q) { return q.type !== 'mcq'; }).length;
-
-    app.innerHTML = '';
-    var v = el('<div class="shell">' +
-      '<div class="topbar"><div class="topbar-in">' +
-        '<div class="tb-left"><div class="tb-course">BSDM501</div><div class="tb-sub">Final exam</div></div>' +
-        '<div class="timer mono" id="timer">' + fmtClock(session.remainingSeconds) + '</div>' +
-        '<div class="tb-right"><div class="tb-name">' + esc(session.name) + '</div><div class="tb-var">Paper ' + esc(session.variantLabel) + '</div></div>' +
-      '</div><div class="progress"><i id="prog" style="width:0%"></i></div></div>' +
-      '<div class="paper" id="paper"></div>' +
-      '<div class="bottombar"><div class="bottombar-in">' +
-        '<button class="btn-ghost" id="prev">Previous</button>' +
-        '<button class="btn-quiet mid" id="palette">All questions</button>' +
-        '<button class="btn-ghost" id="next">Next</button>' +
-      '</div></div>' +
-      '<div class="sheet" id="sheet"><div class="sheet-body">' +
-        '<div class="row spread"><h2 style="margin:0">All questions</h2><button class="btn-quiet btn-sm" id="closeSheet">Close</button></div>' +
-        '<div class="grid" id="grid"></div>' +
-        '<div class="legend"><span><i class="dot" style="background:rgba(62,213,152,.7)"></i>Answered</span><span><i class="dot" style="background:rgba(245,165,36,.7)"></i>Written answer</span><span><i class="dot" style="background:var(--surface3);border:1px solid var(--line2)"></i>Not answered</span></div>' +
-        '<button class="btn-primary" id="submitFromSheet" style="margin-top:18px">Submit exam</button>' +
-      '</div></div>' +
-      '<div class="modal" id="modal"><div class="modal-box">' +
-        '<h2>Submit your exam?</h2>' +
-        '<p id="modalText" style="font-size:14px"></p>' +
-        '<div class="modal-actions"><button class="btn-ghost" id="cancelSub">Keep working</button><button class="btn-primary" id="confirmSub">Submit</button></div>' +
-      '</div></div>' +
-      '</div>');
-
-    app.appendChild(v);
-
-    var paper = v.querySelector('#paper');
-    var timerEl = v.querySelector('#timer');
-    var deadline = session.deadline;
-
-    function renderQ() {
-      var q = qs[state.idx];
-      var given = state.answers[q.id];
-      var isLast = state.idx === qs.length - 1;
-      var html = '<div class="qmeta"><span class="qnum">Question ' + (state.idx + 1) + ' of ' + qs.length + '</span>' +
-        '<span class="tag">' + esc(q.topic) + '</span>' +
-        '<span class="tag">' + q.marks + (q.marks === 1 ? ' mark' : ' marks') + '</span>' +
-        (q.type !== 'mcq' ? '<span class="tag warn">Written · marked by instructor</span>' : '') + '</div>' +
-        '<h2 class="qtext">' + esc(q.text) + '</h2>';
-
-      if (q.type === 'mcq') {
-        html += '<div class="opts">' + q.options.map(function (o, i) {
-          var on = given === i ? ' on' : '';
-          return '<button class="opt' + on + '" data-i="' + i + '"><span class="k">' + 'ABCD'[i] + '</span><span>' + esc(o) + '</span></button>';
-        }).join('') + '</div>';
-      } else {
-        html += '<textarea id="ta" placeholder="Type your answer here. Your instructor marks this by hand.">' + esc(given || '') + '</textarea>' +
-          '<p class="note" style="margin-top:10px">This answer is not auto-marked. It is saved as you type and goes to your instructor with your paper.</p>';
-      }
-      paper.innerHTML = html;
-
-      if (q.type === 'mcq') {
-        Array.prototype.forEach.call(paper.querySelectorAll('.opt'), function (b) {
-          b.addEventListener('click', function () {
-            state.answers[q.id] = Number(b.dataset.i);
-            Array.prototype.forEach.call(paper.querySelectorAll('.opt'), function (x) { x.classList.remove('on'); });
-            b.classList.add('on');
-            save([q.id]);
-            paint();
-          });
-        });
-      } else {
-        var ta = paper.querySelector('#ta');
-        var t = null;
-        ta.addEventListener('input', function () {
-          state.answers[q.id] = ta.value;
-          clearTimeout(t);
-          t = setTimeout(function () { save([q.id]); paint(); }, 600);
-        });
-        ta.addEventListener('blur', function () { state.answers[q.id] = ta.value; save([q.id]); paint(); });
-      }
-      v.querySelector('#prev').disabled = state.idx === 0;
-      v.querySelector('#next').textContent = isLast ? 'Review & submit' : 'Next';
-      paint();
-      window.scrollTo(0, 0);
-    }
-
-    function answeredCount() {
-      return qs.filter(function (q) {
-        var a = state.answers[q.id];
-        return q.type === 'mcq' ? typeof a === 'number' : (a && String(a).trim().length > 0);
-      }).length;
-    }
-    function paint() {
-      var n = answeredCount();
-      v.querySelector('#prog').style.width = (n / qs.length * 100) + '%';
-      var grid = v.querySelector('#grid');
-      grid.innerHTML = qs.map(function (q, i) {
-        var a = state.answers[q.id];
-        var done = q.type === 'mcq' ? typeof a === 'number' : (a && String(a).trim().length > 0);
-        var cls = 'gn' + (done ? ' done' : '') + (i === state.idx ? ' now' : '') + (q.type !== 'mcq' ? ' txt' : '');
-        return '<div class="' + cls + '" data-i="' + i + '">' + (i + 1) + '</div>';
-      }).join('');
-      Array.prototype.forEach.call(grid.children, function (c) {
-        c.addEventListener('click', function () { state.idx = Number(c.dataset.i); v.querySelector('#sheet').classList.remove('open'); renderQ(); });
-      });
-    }
-
-    var pending = {};
-    var saveTimer = null;
-    function save(ids) {
-      ids.forEach(function (id) { pending[id] = state.answers[id]; });
-      clearTimeout(saveTimer);
-      saveTimer = setTimeout(flush, 250);
-    }
-    function flush() {
-      var payload = {};
-      Object.keys(pending).forEach(function (k) { payload[k] = state.answers[k]; });
-      if (!Object.keys(payload).length) return;
-      var body = { code: session.code, answers: payload };
-      pending = {};
-      api('/api/answer', body).then(function (j) {
-        if (j.__status === 409) { showSubmitted(); }
-      });
-    }
-
-    v.querySelector('#prev').addEventListener('click', function () { if (state.idx > 0) { state.idx--; renderQ(); } });
-    v.querySelector('#next').addEventListener('click', function () {
-      if (state.idx < qs.length - 1) { state.idx++; renderQ(); } else { askSubmit(); }
-    });
-    v.querySelector('#palette').addEventListener('click', function () { paint(); v.querySelector('#sheet').classList.add('open'); });
-    v.querySelector('#closeSheet').addEventListener('click', function () { v.querySelector('#sheet').classList.remove('open'); });
-    v.querySelector('#submitFromSheet').addEventListener('click', function () { v.querySelector('#sheet').classList.remove('open'); askSubmit(); });
-
-    function askSubmit() {
-      var n = answeredCount();
-      var missing = qs.length - n;
-      var w = qs.filter(function (q) { return q.type !== 'mcq'; });
-      var wMissing = w.filter(function (q) { var a = state.answers[q.id]; return !(a && String(a).trim().length); }).length;
-      v.querySelector('#modalText').innerHTML = 'You have answered <b>' + n + ' of ' + qs.length + '</b> questions.' +
-        (missing ? ' ' + missing + ' will be submitted blank.' : '') +
-        (wMissing ? ' <b>' + wMissing + '</b> written question' + (wMissing > 1 ? 's have' : ' has') + ' no answer yet.' : '') +
-        ' You cannot reopen the paper after this.';
-      v.querySelector('#modal').classList.add('open');
-    }
-    v.querySelector('#cancelSub').addEventListener('click', function () { v.querySelector('#modal').classList.remove('open'); });
-    v.querySelector('#confirmSub').addEventListener('click', function () {
-      v.querySelector('#confirmSub').disabled = true;
-      v.querySelector('#confirmSub').textContent = 'Submitting…';
-      api('/api/submit', { code: session.code, answers: state.answers }).then(function () { showSubmitted(session); });
-    });
-
-    /* countdown */
-    function tick() {
-      var left = Math.round((deadline - Date.now()) / 1000);
-      timerEl.textContent = fmtClock(left);
-      timerEl.classList.toggle('warn', left <= 900 && left > 300);
-      timerEl.classList.toggle('bad', left <= 300);
-      if (left <= 0) { clearInterval(state.tick); api('/api/submit', { code: session.code, answers: state.answers }).then(function () { showSubmitted(session); }); }
-    }
-    tick(); state.tick = setInterval(tick, 1000);
-
-    /* leaving / focus */
-    window.onbeforeunload = function () { return 'Your exam is still open.'; };
-    document.addEventListener('visibilitychange', function () {
-      if (document.hidden) { state.focus++; api('/api/focus', { code: session.code }); }
-    });
-
-    renderQ();
-  }
-
-  function showSubmitted(sess, pre) {
-    clearInterval(state.tick);
-    window.onbeforeunload = null;
-    var code = sess.code;
-    api('/api/session?code=' + encodeURIComponent(code)).then(function (s) {
-      if (s.__status !== 200) { location.hash = ''; return viewEntry(); }
-      state.session = s;
-      var rel = (pre && pre.releaseAt) ? pre.releaseAt : (s.submittedAt + 24 * 3600 * 1000);
-      app.innerHTML = '';
-      app.appendChild(el('<div class="wrap">' +
-        '<div class="center"><div class="big">✓</div>' +
-        '<h1 style="margin-bottom:8px">Exam submitted</h1>' +
-        '<p class="lead" style="max-width:430px;margin:0 auto">Your paper is in. The objective questions are already marked on the server. Your written answers go to your instructor, who marks them by hand.</p></div>' +
-        '<div class="card stack" style="margin-top:24px">' +
-          '<div class="row spread"><span class="note">Student</span><span style="font-size:14px">' + esc(s.name) + '</span></div>' +
-          '<div class="row spread"><span class="note">Submitted</span><span class="mono" style="font-size:14px">' + fmtWhen(s.submittedAt) + '</span></div>' +
-          '<div class="row spread"><span class="note">Result promised by</span><span class="mono" style="font-size:14px">' + fmtWhen(rel) + '</span></div>' +
-          '<div class="row spread"><span class="note">Paper</span><span class="mono" style="font-size:14px">' + esc(s.variantLabel) + '</span></div>' +
-        '</div>' +
-        '<div class="card stack" style="margin-top:16px">' +
-          '<p class="note" style="margin:0">You cannot reopen the paper. Keep your code: it is how you open your result.</p>' +
-          '<button class="btn-ghost" id="check" style="width:100%">Check for my result</button>' +
-        '</div></div>'));
-      app.querySelector('#check').addEventListener('click', function () {
-        var b = app.querySelector('#check');
-        api('/api/results?code=' + encodeURIComponent(code)).then(function (r) {
-          if (r.pending) { b.textContent = 'Not published yet — check back later'; return; }
-          location.hash = 'results';
-          viewResults(r, s);
-        });
-      });
-    });
-  }
-
-  /* ================= results ================= */
-  function viewResults(r, s) {
-    app.innerHTML = '';
-    var m = r.marks;
-    var head, stats;
-    if (m.markedAll) {
-      var total = m.objEarned + m.writtenAwarded;
-      head = '<div class="big">' + total + '<span style="font-size:20px;color:var(--muted)"> / ' + m.totalMarks + '</span></div>' +
-        '<h1 style="margin-bottom:6px">Final result</h1><p class="lead">Marked and released by your instructor.</p>';
-    } else {
-      head = '<div class="big">' + m.objEarned + '<span style="font-size:20px;color:var(--muted)"> / ' + m.objTotal + '</span></div>' +
-        '<h1 style="margin-bottom:6px">Objective result</h1><p class="lead">Your written answers are still being marked. This is not your final grade.</p>';
-    }
-    stats = '<div class="scorecard">' +
-      '<div class="stat"><div class="l">Auto-marked</div><div class="v ok">' + m.objEarned + '/' + m.objTotal + '</div></div>' +
-      '<div class="stat"><div class="l">Written (' + m.writtenCount + ')</div><div class="v ' + (m.markedAll ? 'ok' : 'warn sm') + '">' +
-        (m.markedAll ? m.writtenAwarded + '/' + m.writtenTotal : 'being marked') + '</div></div>' +
-      '<div class="stat"><div class="l">Paper</div><div class="v">' + esc(s.variantLabel) + '</div></div>' +
-      '</div>';
-
-    var review = r.review.map(function (q, i) {
-      var body;
-      if (q.type === 'mcq') {
-        var ok = q.given === q.correct;
-        body = '<div class="ra ' + (ok ? 'good' : 'bad') + '">Your answer: ' + (q.given == null ? '<i>blank</i>' : esc(q.options[q.given])) + '</div>' +
-          (ok ? '' : '<div class="ra">Correct: ' + esc(q.options[q.correct]) + '</div>');
-      } else {
-        body = '<div class="ra">Your answer: ' + (q.given ? esc(String(q.given).slice(0, 400)) : '<i>blank</i>') + '</div>' +
-          '<div class="ra ' + (q.awarded == null ? '' : 'good') + '">' + (q.awarded == null ? 'Awaiting instructor' : q.awarded + ' / ' + q.marks) + '</div>';
-      }
-      var tag = q.type === 'mcq' ? (q.given === q.correct ? '<span class="tag good">+' + q.marks + '</span>' : '<span class="tag bad">0</span>')
-        : '<span class="tag ' + (q.awarded == null ? 'warn' : 'good') + '">' + (q.awarded == null ? 'to mark' : q.awarded + '/' + q.marks) + '</span>';
-      return '<div class="review"><div class="row spread" style="align-items:flex-start"><div class="rq">' + (i + 1) + '. ' + esc(q.text) + '</div>' + tag + '</div>' + body + '</div>';
-    }).join('');
-
-    app.appendChild(el('<div class="wrap"><div class="center">' + head + '</div>' + stats +
-      '<div class="card" style="padding:6px 20px">' + review + '</div></div>'));
-  }
-
-  /* ================= admin ================= */
-  function viewAdmin() {
-    var key = new URLSearchParams(location.search).get('key') || 'preview';
-    app.innerHTML = '';
-    var v = el('<div class="wrap">' +
-      '<div class="row spread"><span class="chip">Instructor</span><span class="chip" id="rel">—</span></div>' +
-      '<h1>BSDM501 · Final exam</h1>' +
-      '<p class="note" style="margin:-6px 0 16px;color:#FFD08A">Preview build: everything below lives in this browser only. The live version keeps these same screens and stores the papers on a small free server.</p>' +
-      '<p class="lead">Objective questions are marked the moment a paper is submitted. Mark the written answers here, then publish. Students see their result when you publish, or at the 24-hour promise if you publish nothing.</p>' +
-      '<div id="content"></div></div>');
-    app.appendChild(v);
-    if (!key) { v.querySelector('#content').innerHTML = '<div class="card">Add ?key= to the URL to open the instructor view.</div>'; return; }
-
-    var rosterCache = [];
-
-    function load() {
-      api('/api/admin/results?key=' + encodeURIComponent(key)).then(function (j) {
-        if (j.__status !== 200) { v.querySelector('#content').innerHTML = '<div class="err">' + esc(j.error || 'Failed') + '</div>'; return; }
-        var rows = j.rows;
-        var toMark = rows.filter(function (r) { return r.written === 'to mark'; }).length;
-        var submitted = rows.filter(function (r) { return r.submittedAt; }).length;
-        v.querySelector('#rel').textContent = j.releaseNowAt ? 'Results published' : 'Results not published';
-        v.querySelector('#content').innerHTML =
-          '<div class="scorecard">' +
-            '<div class="stat"><div class="l">Submitted</div><div class="v">' + submitted + '</div></div>' +
-            '<div class="stat"><div class="l">Written to mark</div><div class="v ' + (toMark ? 'warn' : 'ok') + '">' + toMark + '</div></div>' +
-            '<div class="stat"><div class="l">Promise</div><div class="v">' + j.windowHours + 'h</div></div>' +
-          '</div>' +
-          '<div class="card stack" style="margin-bottom:18px">' +
-            '<div class="row spread"><h2 style="margin:0">Class list</h2><span class="chip" id="rosterCount">' + rosterCache.length + ' codes</span></div>' +
-            '<p class="note" style="margin:0">One name per line. Each student gets their own code, and that code is also how they open their result.</p>' +
-            '<textarea id="names" style="min-height:86px" placeholder="Sara Ahmed\nOmar Khaled\nNour Adel"></textarea>' +
-            '<div class="row" style="gap:10px;flex-wrap:wrap"><button class="btn-ghost btn-sm" id="genCodes">Generate codes</button><button class="btn-quiet btn-sm" id="copyCodes">Copy all codes</button></div>' +
-            '<div id="rosterList"></div>' +
-          '</div>' +
-          '<div class="row" style="gap:10px;margin-bottom:14px;flex-wrap:wrap">' +
-            '<button class="btn-ghost btn-sm" id="publish">Publish results now</button>' +
-            '<button class="btn-quiet btn-sm" id="csv">Export CSV</button>' +
-          '</div>' +
-          '<div class="card" style="padding:6px 6px;overflow-x:auto"><table class="table"><thead><tr>' +
-            '<th>Student</th><th>Code</th><th>Paper</th><th>Objective</th><th>Written</th><th>Submitted</th><th></th>' +
-          '</tr></thead><tbody>' +
-          rows.map(function (r) {
-            var written = r.written === 'to mark' ? '<span class="tag warn">to mark</span>'
-              : r.written === 'marked' ? '<span class="tag good">' + r.writtenAwarded + '/' + r.writtenTotal + '</span>'
-              : '<span class="tag">' + esc(r.written) + '</span>';
-            return '<tr class="clickable" data-c="' + esc(r.code) + '">' +
-              '<td>' + esc(r.name) + '</td>' +
-              '<td class="mono" style="font-size:12px;color:var(--muted);letter-spacing:.04em">' + esc(r.code) + '</td>' +
-              '<td class="mono">' + esc(r.variant) + '</td><td class="mono">' + esc(r.objective) + '</td>' +
-              '<td>' + written + '</td>' +
-              '<td class="mono" style="font-size:12px;color:var(--muted)">' + (r.submittedAt ? fmtWhen(r.submittedAt) : esc(r.state)) + '</td>' +
-              '<td style="text-align:right"><button class="btn-quiet btn-sm">Mark</button></td></tr>';
-          }).join('') +
-          '</tbody></table></div>' +
-          '<div id="markPanel"></div>';
-
-        Array.prototype.forEach.call(v.querySelectorAll('tr.clickable'), function (tr) {
-          tr.addEventListener('click', function () { openPaper(tr.dataset.c); });
-        });
-        v.querySelector('#genCodes').addEventListener('click', function () {
-          var names = v.querySelector('#names').value.split('\n').map(function (x) { return x.trim(); }).filter(Boolean);
-          if (!names.length) return;
-          api('/api/admin/codes', { key: key, names: names }).then(function () { v.querySelector('#names').value = ''; loadRoster(); load(); });
-        });
-        v.querySelector('#publish').addEventListener('click', function () { api('/api/admin/release', { key: key }).then(load); });
-        v.querySelector('#copyCodes').addEventListener('click', function () {
-          var text = rosterCache.map(function (r) { return r.code + '  ' + r.name; }).join('\n');
-          var ta = document.createElement('textarea');
-          ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
-          document.body.appendChild(ta); ta.select();
-          try { document.execCommand('copy'); } catch (e) {}
-          document.body.removeChild(ta);
-          var b = v.querySelector('#copyCodes'); b.textContent = 'Copied ' + rosterCache.length + ' codes'; setTimeout(function () { b.textContent = 'Copy all codes'; }, 1600);
-        });
-        v.querySelector('#csv').addEventListener('click', function () {
-          var lines = [['Name', 'Code', 'Paper', 'Objective', 'Written', 'Focus losses', 'Submitted'].join(',')];
-          rows.forEach(function (r) {
-            lines.push([r.name, r.code, r.variant, r.objective, r.written, r.focusLosses, r.submittedAt ? new Date(r.submittedAt).toISOString() : '']
-              .map(function (x) { return '"' + String(x).replace(/"/g, '""') + '"'; }).join(','));
-          });
-          var blob = new Blob([lines.join('\n')], { type: 'text/csv' });
-          var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'sm101-results.csv'; a.click();
-        });
-      });
-    }
-
-    function loadRoster() {
-      api('/api/admin/roster?key=' + encodeURIComponent(key)).then(function (j) {
-        if (j.__status !== 200) return;
-        rosterCache = j.roster;
-        var box = v.querySelector('#rosterList');
-        var cnt = v.querySelector('#rosterCount');
-        if (cnt) cnt.textContent = rosterCache.length + ' codes';
-        if (!box) return;
-        box.innerHTML = rosterCache.length
-          ? '<div class="roster">' + rosterCache.map(function (r) {
-              var st = r.submitted ? ['submitted', 'var(--ok)'] : r.started ? ['in progress', 'var(--warn)'] : ['not started', 'var(--dim)'];
-              return '<div class="rr"><span class="rc mono">' + esc(r.code) + '</span><span class="rn">' + esc(r.name) + '</span>' +
-                '<span class="rt" style="color:' + st[1] + '">' + st[0] + '</span></div>';
-            }).join('') + '</div>'
-          : '<p class="note" style="margin:0">No codes yet. Paste your class list above and generate them.</p>';
-      });
-    }
-
-    function openPaper(code) {
-      api('/api/admin/paper?key=' + encodeURIComponent(key) + '&code=' + encodeURIComponent(code)).then(function (p) {
-        if (p.__status !== 200) return;
-        var panel = v.querySelector('#markPanel');
-        panel.innerHTML = '<div class="card" style="margin-top:18px"><div class="row spread" style="margin-bottom:6px">' +
-          '<h2 style="margin:0">' + esc(p.name) + ' · Paper ' + esc(p.variant) + '</h2>' +
-          '<button class="btn-quiet btn-sm" id="closePanel">Close</button></div>' +
-          '<p class="note" style="margin:0 0 10px">Objective ' + p.marks.objEarned + '/' + p.marks.objTotal + ' marked automatically. Written ' + p.marks.writtenAwarded + '/' + p.marks.writtenTotal + ' awarded so far.</p>' +
-          p.written.map(function (w, i) {
-            return '<div class="markbox"><div class="row spread"><b style="font-size:14px">Written question ' + (i + 1) + '</b><span class="tag">' + w.marks + ' marks</span></div>' +
-              '<div style="font-size:14px;color:#C9D0DA;margin-top:8px">' + esc(w.text) + '</div>' +
-              '<div class="ans">' + (w.answer ? esc(w.answer) : '<i style="color:var(--dim)">No answer given</i>') + '</div>' +
-              '<div class="row" style="gap:10px"><span class="note">Award</span><input type="number" min="0" max="' + w.marks + '" step="0.5" data-q="' + w.id + '" value="' + (w.awarded == null ? '' : w.awarded) + '"><span class="note">of ' + w.marks + '</span></div></div>';
-          }).join('') +
-          '<button class="btn-primary" id="saveMarks">Save marks</button></div>';
-        panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        panel.querySelector('#closePanel').addEventListener('click', function () { panel.innerHTML = ''; });
-        panel.querySelector('#saveMarks').addEventListener('click', function () {
-          var marks = {};
-          Array.prototype.forEach.call(panel.querySelectorAll('input[data-q]'), function (inp) {
-            if (inp.value !== '') marks[inp.dataset.q] = Number(inp.value);
-          });
-          api('/api/admin/mark', { key: key, code: code, marks: marks }).then(function () { load(); loadRoster(); });
-        });
-      });
-    }
-
-    load();
-    loadRoster();
-  }
-
-  /* ================= router ================= */
-  function boot() {
-    var p = location.hash ? '/' + location.hash.replace('#', '') : '/';
-    if (p === '/admin') return viewAdmin();
-    if (p === '/exam' || p === '/submitted' || p === '/results') {
-      var c = codeFromUrl();
-      if (!c) { location.hash = ''; return viewEntry(); }
-      api('/api/session?code=' + encodeURIComponent(c)).then(function (s) {
-        if (s.__status !== 200) { try { localStorage.removeItem('exam_code'); } catch (e) {} location.hash = ''; return viewEntry(); }
-        state.session = s;
-        if (s.submittedAt) {
-          return api('/api/results?code=' + encodeURIComponent(c)).then(function (r) {
-            if (r.pending) return showSubmitted(s, r);
-            viewResults(r, s);
-          });
-        }
-        viewExam(s);
-      });
-      return;
-    }
-    viewEntry();
-  }
-
-  boot();
+  entrance();
+  setTimeout(()=>{ if(onStage) goScores(); },4200);
+  if(Q.get('live')!=='0') loadLive();
+}
+boot();
+window.__tribuna={goScores,openMatch,closeMatch,switchTab,scoreGoal,freeze};
 })();
 </script>
 </body>
